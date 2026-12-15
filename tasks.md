@@ -93,6 +93,7 @@
 | T-TEST-01 | Automated unit and integration tests (56) | M4 | ✅ | ☐ |
 | T-UI-01 | Improved home page and sliding login/sign-up page (responsive) | M3 | ✅ | ☐ |
 | T-UI-02 | Dashboards redesign: sidebar app shell, bento cards for customer/owner, reviewer approval queue (release still only from the report page) | M3 | ✅ | ☐ |
+| T-UI-03 | Landing "How it works" cards with CSS-drawn visuals; one violet + sky palette across landing, log-in/sign-up and dashboards | M3 | ✅ | ☐ |
 
 ## Operations
 | Task | Description | Owner | Status | Reviewed |

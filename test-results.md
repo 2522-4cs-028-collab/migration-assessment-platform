@@ -82,6 +82,23 @@ Legend: **Pass** = executed and met · **Partial** = executed, but the behaviour
 | AC-40 | NFR-MNT-01 ≥ 70% coverage | 99.3% line coverage of scoring and access-control modules (measured) | Pass |
 | AC-41 | NFR-PORT-01 browsers | — | Not run |
 
+## Manual browser walkthrough (2026-12-16)
+Run by Claude Code in the built-in browser against a fresh in-memory server (not the live site), after the colour and landing-card changes:
+
+| Step | Result |
+|---|---|
+| Customer signs up, completes profile, creates a Skilled work application, saves details | Pass |
+| Customer uploads a PDF document; document listed | Pass |
+| Mock payment (JazzCash, success) moves application to Submitted | Pass |
+| Owner assigns reviewer; status becomes Under Review | Pass |
+| Reviewer opens the customer's document (200, application/pdf) | Pass |
+| Reviewer verifies criteria, saves scores, completes assessment; draft report shown | Pass |
+| Release without ticking confirmation is refused (400 with message) | Pass |
+| Release with confirmation; customer sees top 3 destinations | Pass |
+| Customer gets 403 on /owner and /reviewer pages and 404 on another application; owner gets 403 on documents | Pass |
+| Audit log shows document views, score reviews and release | Pass |
+| Landing, log-in and dashboards checked at 375 px, 768 px and 1280 px; no horizontal scroll | Pass |
+
 ## Summary
 | Result | Count |
 |---|:-:|

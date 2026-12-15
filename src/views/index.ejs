@@ -55,12 +55,49 @@
 
 <section id="how" class="lp-section">
   <h2>How it works</h2>
-  <div class="lp-steps">
-    <div class="lp-step"><span>1</span><h3>Apply</h3><p>Create an account, choose a category (skilled work, study, family or business) and fill in your details. You can save a draft and keep several applications.</p></div>
-    <div class="lp-step"><span>2</span><h3>Upload and pay</h3><p>Upload your supporting documents (PDF, JPG or PNG) and pay the fixed assessment fee.</p></div>
-    <div class="lp-step"><span>3</span><h3>Human review</h3><p>An assigned reviewer verifies your evidence, adjusts scores only with a written reason, and may ask you for more information.</p></div>
-    <div class="lp-step"><span>4</span><h3>Your report</h3><p>After the reviewer approves it, you see your top 3 destinations with scores, reasons and official sources.</p></div>
-  </div>
+  <ol class="lp-steps">
+    <li class="lp-step">
+      <div class="lp-viz lp-viz-apply" aria-hidden="true">
+        <div class="vz-chips"><span class="on">Skilled work</span><span>Study</span><span>Family</span></div>
+        <div class="vz-field"><i></i><b class="w-a"></b></div>
+        <div class="vz-field"><i></i><b class="w-b"></b></div>
+        <div class="vz-field vz-field-focus"><i></i><b class="w-c"></b><em></em></div>
+        <span class="vz-save">Draft saved</span>
+      </div>
+      <div class="lp-step-text"><span class="lp-num">1</span><h3>Apply</h3><p>Create an account, choose a category (skilled work, study, family or business) and fill in your details. You can save a draft and keep several applications.</p></div>
+    </li>
+    <li class="lp-step">
+      <div class="lp-viz lp-viz-upload" aria-hidden="true">
+        <div class="vz-files">
+          <span class="vz-file"><em>PDF</em><i></i><i></i></span>
+          <span class="vz-file vz-file-2"><em>JPG</em><i></i><i></i></span>
+          <span class="vz-file vz-file-3"><em>PNG</em><i></i><i></i></span>
+        </div>
+        <div class="vz-receipt"><span class="vz-tick">✓</span><div><b>PKR <%= Number(fee).toLocaleString('en-US') %></b><small>Fee paid</small></div></div>
+      </div>
+      <div class="lp-step-text"><span class="lp-num">2</span><h3>Upload and pay</h3><p>Upload your supporting documents (PDF, JPG or PNG) and pay the fixed assessment fee.</p></div>
+    </li>
+    <li class="lp-step">
+      <div class="lp-viz lp-viz-review" aria-hidden="true">
+        <div class="vz-reviewer"><span class="vz-avatar">R</span><div><b>Reviewer</b><small>Checking evidence</small></div><span class="vz-ok">Verified</span></div>
+        <div class="vz-score"><small>Language</small><span><i class="w-8"></i></span><b>8</b></div>
+        <div class="vz-score"><small>Experience</small><span><i class="w-6"></i></span><b>6</b></div>
+        <div class="vz-score"><small>Funds</small><span><i class="w-7"></i></span><b>7</b></div>
+      </div>
+      <div class="lp-step-text"><span class="lp-num">3</span><h3>Human review</h3><p>An assigned reviewer verifies your evidence, adjusts scores only with a written reason, and may ask you for more information.</p></div>
+    </li>
+    <li class="lp-step">
+      <div class="lp-viz lp-viz-report" aria-hidden="true">
+        <div class="vz-podium">
+          <div class="vz-col vz-c2"><small>DE</small><span>2</span></div>
+          <div class="vz-col vz-c1"><small>CA</small><span>1</span></div>
+          <div class="vz-col vz-c3"><small>AU</small><span>3</span></div>
+        </div>
+        <span class="vz-stamp">Approved</span>
+      </div>
+      <div class="lp-step-text"><span class="lp-num">4</span><h3>Your report</h3><p>After the reviewer approves it, you see your top 3 destinations with scores, reasons and official sources.</p></div>
+    </li>
+  </ol>
 </section>
 
 <section id="destinations" class="lp-section">

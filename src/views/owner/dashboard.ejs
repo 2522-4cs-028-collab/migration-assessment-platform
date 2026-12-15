@@ -10,7 +10,7 @@
   </div>
 </div>
 <section class="bento4">
-  <a class="kpi kpi-hero" href="/owner#apps"><span class="kpi-top"><span>Applications</span><span class="kpi-go"><%- include('../partials/icon', { name: 'arrow' }) %></span></span><b><%= stats.total %></b><small><%= stats.customers %> customers</small></a>
+  <a class="kpi kpi-hero" href="/owner#apps"><span class="kpi-top"><span>Applications</span><span class="kpi-go"><%- include('../partials/icon', { name: 'arrow' }) %></span></span><b><%= stats.total %></b><small><%= stats.customers %> <%= stats.customers === 1 ? 'customer' : 'customers' %></small></a>
   <a class="kpi" href="/owner?status=submitted#apps"><span class="kpi-top"><span>Waiting for reviewer</span></span><b><%= (stats.byStatus.submitted||0) %></b><small>Paid, not yet assigned</small></a>
   <div class="kpi"><span class="kpi-top"><span>In process</span></span><b><%= stats.inProcess %></b><small>Being reviewed</small></div>
   <a class="kpi" href="/owner?status=report_released#apps"><span class="kpi-top"><span>Completed</span></span><b><%= stats.done %></b><small>Reports released</small></a>
