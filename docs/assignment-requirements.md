@@ -52,8 +52,8 @@ Team size: 4–5 members.
 |---|---|
 | A-03, B-06 | D-012 (status workflow, dashboard counts, info requests) |
 | A-04, B-01 | D-011 (one category per application, top 3 with threshold) |
-| B-01, B-10 | D-002 (7 countries), D-003 (4 categories), D-005 (selected pathways fully researched) |
-| B-07 | D-004 (official sources with links and dates) |
+| B-01, B-10 | D-002 (7 countries), D-003 (4 categories), D-005 (selected pathways fully researched; for v1.0 replaced by D-015 labelled sample rules) |
+| B-07 | D-004 (official sources with links and dates); v1.0 links official portals per pathway, rules unverified (D-015) |
 | B-02, B-04 | D-007 (fixed fee per application, mocked payment) |
 | A-06, A-07, B-08 | D-010 (hybrid scoring: configured rules, system suggestion, reviewer verification/override) |
 | S-02 | D-001 (GitHub repository) |
