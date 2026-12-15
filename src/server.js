@@ -18,4 +18,13 @@ const app = createApp({
 });
 
 const port = Number(process.env.PORT) || 3000;
-app.listen(port, () => console.log(`Migration Assessment Platform running at http://localhost:${port}`));
+// Express 5 calls this callback with an error too (e.g. port already in use), so check it.
+app.listen(port, (err) => {
+  if (err) {
+    console.error(err.code === 'EADDRINUSE'
+      ? `Port ${port} is already in use. Close the other copy of the app or set PORT in .env.`
+      : err);
+    process.exit(1);
+  }
+  console.log(`Migration Assessment Platform running at http://localhost:${port}`);
+});

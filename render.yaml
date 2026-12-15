@@ -10,6 +10,8 @@ services:
     startCommand: npm start
     healthCheckPath: /login
     envVars:
+      - key: NODE_VERSION
+        value: "24"
       - key: COOKIE_SECURE
         value: "1"
       - key: SEED_OWNER_EMAIL
