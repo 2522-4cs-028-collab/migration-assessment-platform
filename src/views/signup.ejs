@@ -1,0 +1,18 @@
+<%- include('partials/header', { title: 'Sign up' }) %>
+<section class="card narrow">
+  <h1>Create a customer account</h1>
+  <form method="post" action="/signup" novalidate>
+    <input type="hidden" name="_csrf" value="<%= preCsrf %>">
+    <label>Full name <input name="fullName" value="<%= values.fullName || '' %>" required maxlength="100" autocomplete="name"></label>
+    <%- include('partials/fielderr', { name: 'fullName' }) %>
+    <label>Email <input type="email" name="email" value="<%= values.email || '' %>" required autocomplete="email"></label>
+    <%- include('partials/fielderr', { name: 'email' }) %>
+    <label>Password (at least 8 characters) <input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+    <%- include('partials/fielderr', { name: 'password' }) %>
+    <label>Confirm password <input type="password" name="confirm" required autocomplete="new-password"></label>
+    <%- include('partials/fielderr', { name: 'confirm' }) %>
+    <button class="btn">Sign up</button>
+  </form>
+  <p>Already registered? <a href="/login">Log in</a></p>
+</section>
+<%- include('partials/footer') %>

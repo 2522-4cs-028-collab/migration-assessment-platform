@@ -1,0 +1,21 @@
+<%- include('../partials/header', { title: 'Payment' }) %>
+<section class="card narrow">
+  <h1>Pay assessment fee</h1>
+  <div class="notice warn"><b>Demo payment.</b> No real money is charged. Choose the simulated result to test success and failure.</div>
+  <p>Application #<%= app.id %> · <%= app.category_name %><br>Amount: <b>PKR <%= app.fee_pkr.toLocaleString('en-US') %></b></p>
+  <% if (error) { %><div class="err" role="alert"><%= error %></div><% } %>
+  <form method="post" action="/customer/applications/<%= app.id %>/payment">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <fieldset><legend>Payment method</legend>
+      <label class="radio"><input type="radio" name="method" value="jazzcash" required> JazzCash</label>
+      <label class="radio"><input type="radio" name="method" value="easypaisa"> Easypaisa</label>
+      <label class="radio"><input type="radio" name="method" value="card"> Debit / credit card</label>
+    </fieldset>
+    <label>Simulated result
+      <select name="outcome"><option value="success">Payment succeeds</option><option value="failure">Payment fails</option></select>
+    </label>
+    <button class="btn">Pay now</button>
+  </form>
+  <p><a href="/customer/applications/<%= app.id %>">Back to application</a></p>
+</section>
+<%- include('../partials/footer') %>

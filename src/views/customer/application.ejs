@@ -1,0 +1,114 @@
+<%- include('../partials/header', { title: 'Application ' + app.id }) %>
+<div class="pagehead">
+  <h1>Application #<%= app.id %> · <%= app.category_name %></h1>
+  <%- include('../partials/status', { s: app.status }) %>
+</div>
+
+<% if (app.status === 'info_requested') { %>
+  <div class="notice warn"><b>Your reviewer needs more information:</b> <%= app.info_request_note %><br>Update your details or documents below, then press <b>Send back to reviewer</b>.</div>
+<% } %>
+<% if (app.status === 'rejected') { %><div class="notice warn"><b>Rejected:</b> <%= app.rejection_reason %></div><% } %>
+<% if (app.status === 'report_released') { %><div class="notice"><a class="btn" href="/customer/applications/<%= app.id %>/report">View your assessment report</a></div><% } %>
+<% if (['submitted','under_review','assessed'].includes(app.status)) { %><div class="notice">Your application is with our assessment team. You will see the report here once a reviewer approves and releases it.</div><% } %>
+<% if (errors.documents) { %><div class="err" role="alert"><%= errors.documents %></div><% } %>
+
+<section class="card">
+  <h2>Your details</h2>
+  <% if (canEdit) { %>
+  <form method="post" action="/customer/applications/<%= app.id %>/answers" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="formgrid">
+    <% fields.forEach(f => { %>
+      <label><%= f.label %>
+        <% if (f.type === 'select') { %>
+          <select name="<%= f.name %>">
+            <option value="">Choose…</option>
+            <% f.options.forEach(([v, l]) => { %><option value="<%= v %>" <%= String(values[f.name]) === String(v) ? 'selected' : '' %>><%= l %></option><% }) %>
+          </select>
+        <% } else { %>
+          <input type="number" name="<%= f.name %>" min="<%= f.min %>" max="<%= f.max %>" step="<%= f.step %>" value="<%= values[f.name] ?? '' %>">
+        <% } %>
+        <%- include('../partials/fielderr', { name: f.name }) %>
+      </label>
+    <% }) %>
+    </div>
+    <button class="btn">Save details</button>
+  </form>
+  <% } else { %>
+    <dl class="kv">
+    <% fields.forEach(f => { %>
+      <dt><%= f.label %></dt>
+      <dd><% if (f.type === 'select') { const o = f.options.find(([v]) => v === app.answers[f.name]); %><%= o ? o[1] : 'Not provided' %><% } else { %><%= app.answers[f.name] ?? 'Not provided' %><% } %></dd>
+    <% }) %>
+    </dl>
+  <% } %>
+</section>
+
+<section class="card">
+  <h2>Supporting documents</h2>
+  <% if (documents.length === 0) { %><p class="muted">No documents uploaded yet.</p><% } else { %>
+  <table>
+    <thead><tr><th>Type</th><th>File</th><th>Size</th><th>Uploaded</th><th></th></tr></thead>
+    <tbody>
+    <% documents.forEach(d => { %>
+      <tr>
+        <td><%= docTypes[d.doc_type] %></td>
+        <td><a href="/documents/<%= d.id %>" target="_blank" rel="noopener"><%= d.original_name %></a></td>
+        <td><%= (d.size_bytes/1024).toFixed(0) %> KB</td><td><%= d.uploaded_at.slice(0,16) %></td>
+        <td><% if (canEdit) { %>
+          <form method="post" action="/customer/applications/<%= app.id %>/documents/<%= d.id %>/delete" class="inline">
+            <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link danger">Remove</button>
+          </form><% } %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <% } %>
+  <% if (canEdit) { %>
+  <form method="post" action="/customer/applications/<%= app.id %>/documents" enctype="multipart/form-data" class="upload">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Document type
+      <select name="doc_type" required><option value="">Choose…</option>
+        <% Object.entries(docTypes).forEach(([k, l]) => { %><option value="<%= k %>"><%= l %></option><% }) %>
+      </select></label>
+    <label>File (PDF, JPG or PNG, max 5 MB) <input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+    <button class="btn secondary">Upload</button>
+  </form>
+  <%- include('../partials/fielderr', { name: 'upload' }) %>
+  <% } %>
+</section>
+
+<section class="card actions">
+  <% if (app.status === 'draft') { %>
+    <form method="post" action="/customer/applications/<%= app.id %>/proceed" class="inline">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn">Proceed to payment (PKR <%= Number(fee).toLocaleString('en-US') %>)</button>
+    </form>
+  <% } %>
+  <% if (app.status === 'payment_pending') { %>
+    <a class="btn" href="/customer/applications/<%= app.id %>/payment">Pay PKR <%= Number(fee).toLocaleString('en-US') %></a>
+    <form method="post" action="/customer/applications/<%= app.id %>/back-to-draft" class="inline">
+      <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn secondary">Edit details</button>
+    </form>
+  <% } %>
+  <% if (app.status === 'info_requested') { %>
+    <form method="post" action="/customer/applications/<%= app.id %>/resubmit" class="inline">
+      <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn">Send back to reviewer</button>
+    </form>
+  <% } %>
+  <% if (['draft','payment_pending'].includes(app.status)) { %>
+    <form method="post" action="/customer/applications/<%= app.id %>/cancel" class="inline">
+      <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger">Cancel application</button>
+    </form>
+  <% } %>
+</section>
+
+<% if (payments.length) { %>
+<section class="card">
+  <h2>Payments</h2>
+  <table><thead><tr><th>Reference</th><th>Method</th><th>Amount</th><th>Result</th><th>Date</th></tr></thead><tbody>
+  <% payments.forEach(p => { %><tr><td><%= p.reference %></td><td><%= p.method %></td><td>PKR <%= p.amount_pkr.toLocaleString('en-US') %></td><td><%= p.status %></td><td><%= p.created_at.slice(0,16) %></td></tr><% }) %>
+  </tbody></table>
+</section>
+<% } %>
+<%- include('../partials/footer') %>

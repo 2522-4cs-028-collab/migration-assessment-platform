@@ -1,0 +1,39 @@
+<%- include('../partials/header', { title: 'Application ' + app.id }) %>
+<div class="pagehead"><h1>Application #<%= app.id %> · <%= app.category_name %></h1><%- include('../partials/status', { s: app.status }) %></div>
+<div class="grid2">
+  <section class="card">
+    <h2>Summary</h2>
+    <dl class="kv">
+      <dt>Customer</dt><dd><%= app.customer_name %> (<%= app.customer_email %>)</dd>
+      <dt>Reviewer</dt><dd><%= app.reviewer_name || 'Not assigned' %></dd>
+      <dt>Fee</dt><dd><%= app.fee_pkr ? 'PKR ' + app.fee_pkr.toLocaleString('en-US') : '–' %></dd>
+      <dt>Documents</dt><dd><%= documentCount %> (private: visible to the customer and assigned reviewer only)</dd>
+      <dt>Created</dt><dd><%= app.created_at %></dd>
+    </dl>
+    <h3>Answers</h3>
+    <dl class="kv"><% answers.forEach(a => { %><dt><%= a.label %></dt><dd><%= a.value %></dd><% }) %></dl>
+  </section>
+  <section class="card">
+    <h2>Payments</h2>
+    <% if (!payments.length) { %><p class="muted">None.</p><% } else { %>
+    <ul><% payments.forEach(p => { %><li><%= p.reference %> – <%= p.method %> – PKR <%= p.amount_pkr.toLocaleString('en-US') %> – <b><%= p.status %></b></li><% }) %></ul><% } %>
+    <% if (['submitted','under_review','info_requested','assessed'].includes(app.status) && reviewers.length) { %>
+    <h3>Assign reviewer</h3>
+    <form method="post" action="/owner/applications/<%= app.id %>/assign">
+      <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="back" value="detail">
+      <select name="reviewer_id"><% reviewers.forEach(r => { %><option value="<%= r.id %>" <%= app.reviewer_id===r.id?'selected':'' %>><%= r.full_name %></option><% }) %></select>
+      <button class="btn small">Save</button>
+    </form><% } %>
+    <h3>Current ranking</h3>
+    <% if (!ranking.top.length) { %><p class="muted">No country above threshold yet.</p><% } else { %>
+    <ol><% ranking.top.forEach(t => { %><li><%= t.country %> – <%= t.pct %>%</li><% }) %></ol><% } %>
+  </section>
+</div>
+<section class="card">
+  <h2>History (audit trail)</h2>
+  <table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Details</th></tr></thead><tbody>
+  <% history.forEach(h => { %><tr><td><%= h.created_at %></td><td><%= h.actor || 'system' %></td><td><%= h.action %></td><td><code><%= h.details || '' %></code></td></tr><% }) %>
+  </tbody></table>
+</section>
+<p><a href="/owner">← Back</a></p>
+<%- include('../partials/footer') %>

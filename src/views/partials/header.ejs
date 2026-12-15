@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' ? title + ' · ' : '' %>Migration Assessment Platform</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">Migration <span>Assessment Platform</span></a>
+  <% if (locals.user) { %>
+  <nav>
+    <% if (user.role === 'customer') { %>
+      <a href="/customer">My applications</a><a href="/customer/applications/new">New assessment</a><a href="/customer/profile">Profile</a>
+    <% } else if (user.role === 'reviewer') { %>
+      <a href="/reviewer">My queue</a>
+    <% } else if (user.role === 'owner') { %>
+      <a href="/owner">Dashboard</a><a href="/owner/config">Score configuration</a><a href="/owner/reviewers">Reviewers</a><a href="/owner/audit">Audit log</a>
+    <% } %>
+  </nav>
+  <div class="who">
+    <span><%= user.fullName %> · <em><%= { customer: 'Customer', reviewer: 'Reviewer', owner: 'Business Owner' }[user.role] %></em></span>
+    <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Log out</button></form>
+  </div>
+  <% } %>
+</header>
+<main class="container">
+<% if (locals.flash) { %><div class="flash" role="status"><%= flash %></div><% } %>

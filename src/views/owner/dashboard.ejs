@@ -1,0 +1,51 @@
+<%- include('../partials/header', { title: 'Business dashboard' }) %>
+<h1>Business dashboard</h1>
+<section class="stats">
+  <div class="stat"><b><%= stats.customers %></b><span>Customers</span></div>
+  <div class="stat"><b><%= stats.total %></b><span>Applications</span></div>
+  <div class="stat"><b><%= stats.done %></b><span>Completed (released)</span></div>
+  <div class="stat"><b><%= stats.inProcess %></b><span>In process</span></div>
+  <div class="stat"><b><%= (stats.byStatus.submitted||0) %></b><span>Waiting for reviewer</span></div>
+  <div class="stat"><b><%= stats.awaitingPayment %></b><span>Draft / unpaid</span></div>
+  <div class="stat"><b><%= stats.rejected %></b><span>Rejected</span></div>
+  <div class="stat"><b>PKR <%= stats.revenue.toLocaleString('en-US') %></b><span>Paid (demo)</span></div>
+</section>
+<section class="card">
+  <h2>Paid applications by category</h2>
+  <div class="bars">
+  <% const maxN = Math.max(1, ...stats.byCategory.map(x => x.n)); stats.byCategory.forEach(x => { %>
+    <div class="bar"><span><%= x.name %></span><div class="track"><div class="fill w<%= Math.round(x.n / maxN * 10) * 10 %>"></div></div><b><%= x.n %></b></div>
+  <% }) %>
+  </div>
+</section>
+<section class="card">
+  <div class="pagehead">
+    <h2>Applications</h2>
+    <form method="get" action="/owner" class="inline">
+      <select name="status" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <% Object.entries(STATUS).forEach(([k, l]) => { %><option value="<%= k %>" <%= filter===k?'selected':'' %>><%= l %></option><% }) %>
+      </select>
+      <button class="btn secondary">Filter</button>
+    </form>
+  </div>
+  <% if (!reviewers.length) { %><div class="notice warn">No active reviewers. <a href="/owner/reviewers">Create a reviewer account</a> to assign applications.</div><% } %>
+  <table>
+    <thead><tr><th>#</th><th>Customer</th><th>Category</th><th>Status</th><th>Reviewer</th><th>Assign reviewer</th><th></th></tr></thead>
+    <tbody>
+    <% applications.forEach(a => { %>
+      <tr><td><%= a.id %></td><td><%= a.customer_name %></td><td><%= a.category_name %></td>
+        <td><%- include('../partials/status', { s: a.status }) %></td>
+        <td><%= a.reviewer_name || '–' %></td>
+        <td><% if (['submitted','under_review','info_requested','assessed'].includes(a.status) && reviewers.length) { %>
+          <form method="post" action="/owner/applications/<%= a.id %>/assign" class="inline">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <select name="reviewer_id" aria-label="Reviewer"><% reviewers.forEach(r => { %><option value="<%= r.id %>" <%= a.reviewer_id===r.id?'selected':'' %>><%= r.full_name %></option><% }) %></select>
+            <button class="btn small"><%= a.reviewer_id ? 'Reassign' : 'Assign' %></button>
+          </form><% } %></td>
+        <td><a href="/owner/applications/<%= a.id %>">Details</a></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,33 @@
+<%- include('../partials/header', { title: 'My applications' }) %>
+<div class="pagehead">
+  <h1>My applications</h1>
+  <a class="btn" href="/customer/applications/new">+ New assessment</a>
+</div>
+<% if (!hasProfile) { %><div class="notice">Complete your <a href="/customer/profile">profile</a> before starting an assessment.</div><% } %>
+<section class="stats">
+  <div class="stat"><b><%= applications.length %></b><span>Total</span></div>
+  <div class="stat"><b><%= (counts.submitted||0)+(counts.under_review||0)+(counts.info_requested||0)+(counts.assessed||0) %></b><span>In review</span></div>
+  <div class="stat"><b><%= counts.info_requested||0 %></b><span>Need your action</span></div>
+  <div class="stat"><b><%= counts.report_released||0 %></b><span>Reports ready</span></div>
+</section>
+<% if (applications.length === 0) { %>
+  <p class="muted">You have no applications yet.</p>
+<% } else { %>
+<table>
+  <thead><tr><th>#</th><th>Category</th><th>Status</th><th>Created</th><th></th></tr></thead>
+  <tbody>
+  <% applications.forEach(a => { %>
+    <tr>
+      <td><%= a.id %></td><td><%= a.category_name %></td>
+      <td><%- include('../partials/status', { s: a.status }) %></td>
+      <td><%= a.created_at.slice(0,10) %></td>
+      <td>
+        <a href="/customer/applications/<%= a.id %>">Open</a>
+        <% if (a.status === 'report_released') { %> · <a href="/customer/applications/<%= a.id %>/report">View report</a><% } %>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% } %>
+<%- include('../partials/footer') %>

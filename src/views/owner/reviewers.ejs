@@ -1,0 +1,29 @@
+<%- include('../partials/header', { title: 'Reviewers' }) %>
+<h1>Reviewer accounts</h1>
+<section class="card">
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Open applications</th><th></th></tr></thead>
+    <tbody>
+    <% reviewers.forEach(r => { %>
+      <tr><td><%= r.full_name %></td><td><%= r.email %></td><td><%= r.active ? 'Active' : 'Deactivated' %></td><td><%= r.open_count %></td>
+        <td><form method="post" action="/owner/reviewers/<%= r.id %>/toggle" class="inline">
+          <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link <%= r.active ? 'danger' : '' %>"><%= r.active ? 'Deactivate' : 'Activate' %></button></form></td></tr>
+    <% }) %>
+    <% if (!reviewers.length) { %><tr><td colspan="5" class="muted">No reviewers yet.</td></tr><% } %>
+    </tbody>
+  </table>
+</section>
+<section class="card narrow">
+  <h2>Add a reviewer</h2>
+  <form method="post" action="/owner/reviewers" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Full name <input name="fullName" value="<%= values.fullName || '' %>" required></label>
+    <%- include('../partials/fielderr', { name: 'fullName' }) %>
+    <label>Email <input type="email" name="email" value="<%= values.email || '' %>" required></label>
+    <%- include('../partials/fielderr', { name: 'email' }) %>
+    <label>Temporary password (at least 8 characters) <input type="password" name="password" required autocomplete="new-password"></label>
+    <%- include('../partials/fielderr', { name: 'password' }) %>
+    <button class="btn">Create reviewer</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

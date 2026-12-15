@@ -1,0 +1,22 @@
+<%- include('../partials/header', { title: 'Reviewer queue' }) %>
+<h1>My assessment queue</h1>
+<section class="stats">
+  <div class="stat"><b><%= counts.under_review||0 %></b><span>To review</span></div>
+  <div class="stat"><b><%= counts.info_requested||0 %></b><span>Waiting for customer</span></div>
+  <div class="stat"><b><%= counts.assessed||0 %></b><span>Awaiting my release</span></div>
+  <div class="stat"><b><%= counts.report_released||0 %></b><span>Released</span></div>
+</section>
+<% if (applications.length === 0) { %><p class="muted">No applications are assigned to you yet.</p><% } else { %>
+<table>
+  <thead><tr><th>#</th><th>Customer</th><th>Category</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+  <tbody>
+  <% applications.forEach(a => { %>
+    <tr><td><%= a.id %></td><td><%= a.customer_name %></td><td><%= a.category_name %></td>
+      <td><%- include('../partials/status', { s: a.status }) %></td><td><%= a.updated_at.slice(0,16) %></td>
+      <td><a href="/reviewer/applications/<%= a.id %>">Open</a>
+        <% if (['assessed','report_released'].includes(a.status)) { %> · <a href="/reviewer/applications/<%= a.id %>/report">Report</a><% } %></td></tr>
+  <% }) %>
+  </tbody>
+</table>
+<% } %>
+<%- include('../partials/footer') %>

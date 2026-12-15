@@ -1,0 +1,41 @@
+<%- include('../partials/header', { title: 'Edit ' + p.name }) %>
+<h1><%= p.country_name %> · <%= p.category_name %></h1>
+<p class="muted">Rules version <%= p.version %> · last updated <%= p.updated_at %></p>
+<% if (Object.keys(errors).length) { %><div class="err" role="alert"><ul><% Object.values(errors).forEach(e => { %><li><%= e %></li><% }) %></ul></div><% } %>
+<% const v = input || {}; %>
+<form method="post" action="/owner/config/pathways/<%= p.id %>">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <section class="card">
+    <h2>Pathway settings</h2>
+    <div class="formgrid">
+      <label>Minimum threshold (%) <input type="number" name="threshold_pct" min="0" max="100" step="0.5" value="<%= v.threshold_pct ?? p.threshold_pct %>" required></label>
+      <label>Active
+        <select name="active"><option value="1" <%= p.active ? 'selected' : '' %>>Yes – included in assessments</option><option value="0" <%= !p.active ? 'selected' : '' %>>No – excluded</option></select></label>
+      <label>Rules status
+        <select name="verification_status">
+          <option value="unverified" <%= (v.verification_status ?? p.verification_status) === 'unverified' ? 'selected' : '' %>>Unverified (sample)</option>
+          <option value="verified" <%= (v.verification_status ?? p.verification_status) === 'verified' ? 'selected' : '' %>>Verified against official source</option>
+        </select></label>
+      <label>Official source (https link) <input type="url" name="source_url" value="<%= v.source_url ?? (p.source_url || '') %>"></label>
+      <label>Date source checked (YYYY-MM-DD) <input type="date" name="retrieved_at" value="<%= v.retrieved_at ?? (p.retrieved_at || '') %>"></label>
+      <label>Source note <input name="source_note" maxlength="1000" value="<%= v.source_note ?? (p.source_note || '') %>"></label>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Criteria</h2>
+    <p class="muted">Bands are checked top to bottom; the first band whose range contains the customer's value gives the points. Example: <code>[{"min":7,"points":20},{"min":6,"points":10}]</code>. Use <code>min</code> and/or <code>max</code> (inclusive).</p>
+    <table>
+      <thead><tr><th>Criterion</th><th>Customer field</th><th>Weight</th><th>Bands (JSON)</th></tr></thead>
+      <tbody>
+      <% p.criteria.forEach(c => { const ci = (v.c && v.c["k" + c.id]) || {}; %>
+        <tr><td><%= c.label %></td><td><small><%= fields[c.field] ? fields[c.field].label : c.field %></small></td>
+          <td><input type="number" name="c[k<%= c.id %>][weight]" min="0.1" max="10" step="0.1" value="<%= ci.weight ?? c.weight %>" class="small"></td>
+          <td><textarea name="c[k<%= c.id %>][bands]" rows="2" class="mono"><%= ci.bands ?? JSON.stringify(c.bands) %></textarea></td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </section>
+  <button class="btn">Save rules (creates a new version)</button>
+  <a href="/owner/config" class="btn secondary">Back</a>
+</form>
+<%- include('../partials/footer') %>

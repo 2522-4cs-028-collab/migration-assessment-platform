@@ -1,0 +1,99 @@
+<%- include('../partials/header', { title: 'Review application ' + app.id }) %>
+<div class="pagehead">
+  <h1>Application #<%= app.id %> · <%= app.category_name %></h1>
+  <%- include('../partials/status', { s: app.status }) %>
+</div>
+<% if (error) { %><div class="err" role="alert"><%= error %></div><% } %>
+<% if (Object.keys(errors).length) { %><div class="err" role="alert"><ul><% Object.values(errors).forEach(e => { %><li><%= e %></li><% }) %></ul></div><% } %>
+<% if (app.status === 'info_requested') { %><div class="notice">Waiting for the customer. You asked: <i><%= app.info_request_note %></i></div><% } %>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Customer</h2>
+    <dl class="kv">
+      <dt>Name</dt><dd><%= app.customer_name %></dd>
+      <dt>Email</dt><dd><%= app.customer_email %></dd>
+      <dt>CNIC</dt><dd><%= profile.cnic || '–' %></dd>
+      <dt>Date of birth</dt><dd><%= profile.date_of_birth || '–' %></dd>
+      <dt>City</dt><dd><%= profile.city || '–' %></dd>
+      <dt>Marital status</dt><dd><%= profile.marital_status || '–' %></dd>
+      <dt>Dependents</dt><dd><%= profile.dependents ?? '–' %></dd>
+    </dl>
+    <h3>Answers</h3>
+    <dl class="kv"><% answers.forEach(a => { %><dt><%= a.label %></dt><dd><%= a.value %></dd><% }) %></dl>
+  </section>
+  <section class="card">
+    <h2>Documents</h2>
+    <% if (!documents.length) { %><p class="muted">No documents.</p><% } else { %>
+    <ul class="docs"><% documents.forEach(d => { %>
+      <li><a href="/documents/<%= d.id %>" target="_blank" rel="noopener"><%= docTypes[d.doc_type] %></a> – <%= d.original_name %> <small class="muted">(<%= (d.size_bytes/1024).toFixed(0) %> KB)</small></li>
+    <% }) %></ul>
+    <% } %>
+    <% if (app.status === 'under_review') { %>
+    <h3>Request more information</h3>
+    <form method="post" action="/reviewer/applications/<%= app.id %>/request-info">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <textarea name="note" rows="3" placeholder="e.g. Please upload your IELTS result; the value entered does not match the certificate." required></textarea>
+      <button class="btn secondary">Send request to customer</button>
+    </form>
+    <% } %>
+  </section>
+</div>
+
+<section class="card" id="scoring">
+  <h2>Assessment and scoring</h2>
+  <p class="muted">The system suggests points from the configured rules. Verify each criterion against the documents. Changing a suggested score requires a reason. Unverified criteria earn 0 points in the final result.</p>
+  <% const editable = app.status === 'under_review'; %>
+  <form method="post" action="/reviewer/applications/<%= app.id %>/scores">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <% results.forEach(r => { %>
+      <details <%= ranking.top.some(t => t.pathwayId === r.pathwayId) || Object.keys(errors).length ? 'open' : '' %>>
+        <summary><b><%= r.country %></b> – final <%= r.pct %>% (system suggestion <%= r.suggestedPct %>%, threshold <%= r.threshold %>%)
+          <span class="tag <%= r.verificationStatus %>"><%= r.verificationStatus === 'verified' ? 'verified rules' : 'sample rules' %></span></summary>
+        <table>
+          <thead><tr><th>Criterion</th><th>Customer value</th><th>Suggested</th><th>Final points</th><th>Verified</th><th>Reason for change</th></tr></thead>
+          <tbody>
+          <% r.criteria.forEach(k => { const sub = submitted && submitted[k.id]; %>
+            <tr class="<%= errors[k.id] ? 'rowerr' : '' %>">
+              <td><%= k.label %> <small class="muted">×<%= k.weight %></small></td>
+              <td><%= k.value %></td>
+              <td><%= k.suggested %> / <%= k.maxPoints %></td>
+              <td><input type="number" name="c[k<%= k.id %>][final]" min="0" max="<%= k.maxPoints %>" step="0.5" value="<%= k.points %>" <%= editable ? '' : 'disabled' %> class="small"></td>
+              <td><input type="checkbox" name="c[k<%= k.id %>][verified]" value="1" <%= k.verified ? 'checked' : '' %> <%= editable ? '' : 'disabled' %> aria-label="Verified"></td>
+              <td><input name="c[k<%= k.id %>][reason]" value="<%= k.overrideReason || '' %>" maxlength="1000" <%= editable ? '' : 'disabled' %> placeholder="Required if changed"></td>
+            </tr>
+          <% }) %>
+          </tbody>
+        </table>
+      </details>
+    <% }) %>
+    <% if (editable) { %><button class="btn">Save scores</button><% } %>
+  </form>
+  <h3>Current ranking</h3>
+  <% if (ranking.top.length === 0) { %><p class="muted">No country reaches its threshold with the verified scores yet.</p><% } else { %>
+  <ol><% ranking.top.forEach(t => { %><li><b><%= t.country %></b> – <%= t.pct %>%</li><% }) %></ol>
+  <% } %>
+</section>
+
+<% if (app.status === 'under_review') { %>
+<section class="card">
+  <h2>Complete assessment</h2>
+  <p>Freezes the current scores into a draft report. You can review it before approving and releasing it to the customer.</p>
+  <form method="post" action="/reviewer/applications/<%= app.id %>/complete">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Comments and recommendations for the customer
+      <textarea name="comments" rows="5" required placeholder="Strengths, weaknesses and next steps…"></textarea></label>
+    <button class="btn">Complete assessment and create draft report</button>
+  </form>
+  <details class="dangerzone"><summary>Reject application</summary>
+    <form method="post" action="/reviewer/applications/<%= app.id %>/reject">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label>Reason (shown to the customer) <textarea name="reason" rows="2" required></textarea></label>
+      <button class="btn danger">Reject</button>
+    </form>
+  </details>
+</section>
+<% } %>
+<% if (app.status === 'assessed') { %><p><a class="btn" href="/reviewer/applications/<%= app.id %>/report">Review draft report and release</a></p><% } %>
+<p><a href="/reviewer">← Back to queue</a></p>
+<%- include('../partials/footer') %>

@@ -1,0 +1,25 @@
+<%- include('../partials/header', { title: 'Profile' }) %>
+<section class="card narrow">
+  <h1>My profile</h1>
+  <form method="post" action="/customer/profile" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Mobile number <input name="phone" value="<%= values.phone || '' %>" placeholder="03001234567" required></label>
+    <%- include('../partials/fielderr', { name: 'phone' }) %>
+    <label>CNIC <input name="cnic" value="<%= values.cnic || '' %>" placeholder="12345-1234567-1" required></label>
+    <%- include('../partials/fielderr', { name: 'cnic' }) %>
+    <label>Date of birth <input type="date" name="date_of_birth" value="<%= values.date_of_birth || '' %>" required></label>
+    <%- include('../partials/fielderr', { name: 'date_of_birth' }) %>
+    <label>City <input name="city" value="<%= values.city || '' %>" required maxlength="80"></label>
+    <%- include('../partials/fielderr', { name: 'city' }) %>
+    <label>Marital status
+      <select name="marital_status" required>
+        <option value="">Choose…</option>
+        <% ['single','married','divorced','widowed'].forEach(m => { %><option value="<%= m %>" <%= values.marital_status===m?'selected':'' %>><%= m[0].toUpperCase()+m.slice(1) %></option><% }) %>
+      </select></label>
+    <%- include('../partials/fielderr', { name: 'marital_status' }) %>
+    <label>Number of dependents <input type="number" name="dependents" min="0" max="20" value="<%= values.dependents ?? '' %>" required></label>
+    <%- include('../partials/fielderr', { name: 'dependents' }) %>
+    <button class="btn">Save profile</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

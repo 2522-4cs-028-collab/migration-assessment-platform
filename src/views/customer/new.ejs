@@ -1,0 +1,17 @@
+<%- include('../partials/header', { title: 'New assessment' }) %>
+<section class="card narrow">
+  <h1>Start a new assessment</h1>
+  <p>Each application assesses <b>one</b> migration category across all supported countries and recommends up to three destinations. The assessment fee is <b>PKR <%= fee.toLocaleString('en-US') %></b>, paid after you fill in your details and upload documents.</p>
+  <% if (error) { %><div class="err" role="alert"><%= error %></div><% } %>
+  <form method="post" action="/customer/applications">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <fieldset>
+      <legend>Migration category</legend>
+      <% categories.forEach(c => { %>
+        <label class="radio"><input type="radio" name="category_id" value="<%= c.id %>" required> <%= c.name %></label>
+      <% }) %>
+    </fieldset>
+    <button class="btn">Create application</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

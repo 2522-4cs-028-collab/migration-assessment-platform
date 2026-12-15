@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title: 'Score configuration' }) %>
+<h1>Score configuration</h1>
+<section class="card narrow">
+  <h2>Assessment fee</h2>
+  <form method="post" action="/owner/config/fee" class="inline">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Fee per application (PKR) <input type="number" name="fee_pkr" min="100" max="1000000" step="1" value="<%= fee %>" required></label>
+    <button class="btn">Save fee</button>
+  </form>
+  <% if (feeError) { %><div class="err" role="alert"><%= feeError %></div><% } %>
+  <p class="muted">Applies to applications that move to payment after the change.</p>
+</section>
+<div class="notice warn">The pre-loaded rules are <b>illustrative samples, not official immigration criteria</b>. Before marking a pathway as verified, check its official source and record the date you checked it.</div>
+<% categories.forEach(cat => { %>
+<section class="card">
+  <h2><%= cat.name %></h2>
+  <table>
+    <thead><tr><th>Country</th><th>Threshold</th><th>Rules status</th><th>Active</th><th>Version</th><th></th></tr></thead>
+    <tbody>
+    <% pathways.filter(p => p.category_id === cat.id).forEach(p => { %>
+      <tr><td><%= p.country_name %></td><td><%= p.threshold_pct %>%</td>
+        <td><span class="tag <%= p.verification_status %>"><%= p.verification_status %></span></td>
+        <td><%= p.active ? 'Yes' : 'No' %></td><td>v<%= p.version %></td>
+        <td><a href="/owner/config/pathways/<%= p.id %>">Edit rules</a></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+</section>
+<% }) %>
+<%- include('../partials/footer') %>

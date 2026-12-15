@@ -1,0 +1,69 @@
+<%- include('partials/header', { title: 'Assessment report' }) %>
+<% const c = report.content; %>
+<% if (preview) { %>
+  <div class="notice warn"><b>Draft report (version <%= report.version %>) – not yet visible to the customer.</b> Check it carefully, then approve and release it below.</div>
+<% } %>
+<article class="card report">
+  <header class="reporthead">
+    <div>
+      <h1>Relocation assessment report</h1>
+      <p>Application #<%= app.id %> · <%= c.category %> · Customer: <%= c.customer %></p>
+    </div>
+    <div class="right muted">Version <%= report.version %><br>
+      <% if (report.status === 'released') { %>Released <%= report.released_at %><% } else { %>Draft created <%= report.created_at %><% } %><br>Reviewer: <%= c.reviewer %></div>
+  </header>
+
+  <h2>Top recommended destinations</h2>
+  <% if (c.top.length === 0) { %>
+    <p class="notice warn">None of the assessed countries reached its minimum threshold for this category based on the verified information.</p>
+  <% } else { %>
+    <% if (c.top.length < 3) { %><p class="notice">Only <%= c.top.length %> countr<%= c.top.length === 1 ? 'y' : 'ies' %> reached the minimum threshold, so fewer than three are recommended.</p><% } %>
+    <ol class="podium">
+      <% c.top.forEach((t, i) => { %>
+        <li><span class="rank"><%= i+1 %></span><b><%= t.country %></b><span class="pct"><%= t.pct %>%</span><span class="muted">threshold <%= t.threshold %>%</span></li>
+      <% }) %>
+    </ol>
+  <% } %>
+
+  <h2>Reviewer comments</h2>
+  <p class="pre"><%= c.reviewerComments %></p>
+
+  <h2>Why: score breakdown by country</h2>
+  <p class="muted">Points are weighted. A criterion earns points only if the reviewer verified it against your documents.</p>
+  <% c.pathways.slice().sort((a,b) => b.pct - a.pct).forEach(p => { %>
+    <details <%= c.top.some(t => t.country === p.country) ? 'open' : '' %>>
+      <summary><b><%= p.country %></b> – <%= p.pct %>% (threshold <%= p.threshold %>%) <%= p.pct >= p.threshold ? '✓ eligible' : '✗ below threshold' %>
+        <span class="tag <%= p.verificationStatus %>"><%= p.verificationStatus === 'verified' ? 'verified rules' : 'sample rules – not official' %></span></summary>
+      <table>
+        <thead><tr><th>Criterion</th><th>Your information</th><th>Points</th><th>Weight</th><th>Verified</th></tr></thead>
+        <tbody>
+        <% p.criteria.forEach(k => { %>
+          <tr><td><%= k.label %></td><td><%= k.value %></td><td><%= k.points %> / <%= k.maxPoints %></td><td>×<%= k.weight %></td>
+            <td><%= k.verified ? 'Yes' : 'No' %><% if (k.overrideReason) { %><br><small class="muted">Adjusted: <%= k.overrideReason %></small><% } %></td></tr>
+        <% }) %>
+        </tbody>
+      </table>
+      <% if (p.sourceUrl) { %><p class="muted">Official source to check: <a href="<%= p.sourceUrl %>" target="_blank" rel="noopener noreferrer"><%= p.sourceUrl %></a> · rules version <%= p.version %></p><% } %>
+    </details>
+  <% }) %>
+
+  <p class="disclaimer"><%= c.disclaimer %></p>
+</article>
+
+<% if (preview && user.role === 'reviewer') { %>
+<section class="card">
+  <h2>Approve and release</h2>
+  <% if (locals.error) { %><div class="err" role="alert"><%= error %></div><% } %>
+  <form method="post" action="/reviewer/applications/<%= app.id %>/release">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input type="hidden" name="version" value="<%= report.version %>">
+    <label class="radio"><input type="checkbox" name="confirm" value="yes"> I have reviewed this report and the customer's evidence, and I approve releasing version <%= report.version %> to the customer.</label>
+    <button class="btn">Approve &amp; release report</button>
+  </form>
+  <form method="post" action="/reviewer/applications/<%= app.id %>/reopen" class="inline">
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn secondary">Reopen and change scores</button>
+  </form>
+</section>
+<% } %>
+<p><a href="<%= user.role === 'customer' ? '/customer' : '/reviewer' %>">← Back</a></p>
+<%- include('partials/footer') %>
