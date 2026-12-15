@@ -15,6 +15,8 @@ Yeh file batati hai ke sir ko **kya**, **kahan se** aur **kaise** submit karna h
 | 2e | `test-results.md` | repo root | ″ |
 | 2f | `release-checklist.md` | repo root | ″ |
 
+**Live link (Vercel):** https://software-engineering-project-gamma.vercel.app
+
 **Optional (extra marks / live demo):**
 - **Live link**: `docs/deployment.md` ke steps se banayein (Cloudflare Tunnel ka `https://….trycloudflare.com` link, ya Render ka `https://….onrender.com`).
 - Demo ke **login details sirf sir ko zabani ya private message mein** dein. Kabhi GitHub ya public jagah par na likhein.

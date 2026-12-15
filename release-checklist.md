@@ -92,7 +92,7 @@ Legend: ✅ done and verified · ⏳ pending (someone must do it) · ⚠ done wi
 | Check | Status |
 |---|:-:|
 | Runs locally on Node.js ≥ 22.5 with no external services | ✅ |
-| Live link via Cloudflare Tunnel (`npm run tunnel`) or Render (`render.yaml`) – see docs/deployment.md | ⏳ to be started before the demo |
+| Live on Vercel: https://software-engineering-project-gamma.vercel.app (checked 2026-12-15: pages load, login form works; database temporary) | ✅ |
 | Repo pushed to GitHub | ⏳ |
 
 ## 10. Demo readiness

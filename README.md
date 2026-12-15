@@ -4,6 +4,8 @@ A web application where customers in Pakistan pay for a **preliminary migration 
 
 University Software Engineering project (4-person team), built with the AWS AI-DLC process.
 
+**Live demo:** https://software-engineering-project-gamma.vercel.app (Vercel; demo database is temporary, see [docs/deployment.md](docs/deployment.md))
+
 > Results are preliminary guidance only, not legal advice and not a visa guarantee. The shipped scoring rules are **illustrative samples**, not official criteria. Visa filing is out of scope.
 
 ## Project documents
