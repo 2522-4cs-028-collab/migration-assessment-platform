@@ -32,6 +32,8 @@ function createApp({ db, uploadDir, cookieSecure = false }) {
   app.disable('x-powered-by');
   app.locals.db = db;
   app.locals.uploadDir = uploadDir;
+  // Changes on every start, so browsers fetch fresh CSS/JS after a deploy (static files are cached for 1 h).
+  app.locals.assetVersion = Date.now().toString(36);
   app.locals.STATUS = STATUS;
 
   app.use((req, res, next) => {

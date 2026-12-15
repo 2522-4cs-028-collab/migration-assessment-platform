@@ -1,13 +1,88 @@
-<%- include('partials/header', { title: 'Welcome' }) %>
-<section class="hero">
-  <h1>Find your three best relocation destinations</h1>
-  <p>Tell us about your education, experience and finances, upload your documents, and a qualified assessor reviews your profile against configured criteria for Canada, Australia, the United Kingdom, Germany, New Zealand, the United States and Italy.</p>
-  <p><a class="btn" href="/signup">Create an account</a> <a class="btn secondary" href="/login">Log in</a></p>
+<%- include('partials/header', { title: 'Welcome', bare: true, bodyClass: 'landing' }) %>
+<div class="lp">
+  <div class="lp-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+  <div class="lp-grain" aria-hidden="true"></div>
+
+  <div class="lp-inner">
+    <nav class="lp-nav" aria-label="Main">
+      <a class="lp-brand" href="/"><span class="lp-logo" aria-hidden="true">✈</span>Migration <span>Assessment Platform</span></a>
+      <div class="lp-links">
+        <a href="#how">How it works</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#pricing">Pricing</a>
+        <a class="lp-pill" href="/login">Log in</a>
+      </div>
+      <details class="lp-menu">
+        <summary aria-label="Open menu"><span class="lp-bars" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+        <div class="lp-menu-panel">
+          <a href="#how">How it works</a>
+          <a href="#destinations">Destinations</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/login">Log in</a>
+          <a class="lp-pill" href="/signup">Start your assessment</a>
+        </div>
+      </details>
+    </nav>
+
+    <a class="lp-badge" href="#how">Preliminary assessment · reviewed by a qualified assessor <span aria-hidden="true">→</span></a>
+
+    <header class="lp-hero">
+      <h1>Find your three best relocation destinations</h1>
+      <p>Tell us about your education, work experience, language skills and finances. Upload your documents, pay a fixed fee, and a qualified reviewer scores your profile against configured criteria for seven countries.</p>
+      <div class="lp-cta">
+        <a class="lp-pill lp-pill-lg" href="/signup">Start your assessment</a>
+        <a class="lp-ghost lp-pill-lg" href="/login">I already have an account</a>
+      </div>
+    </header>
+
+    <div class="lp-preview" aria-label="Sample report preview">
+      <div class="lp-preview-glow" aria-hidden="true"></div>
+      <div class="lp-card">
+        <div class="lp-card-head">
+          <span class="lp-dot"></span><span class="lp-dot"></span><span class="lp-dot"></span>
+          <strong>Sample report</strong><em>Skilled work · illustrative example</em>
+        </div>
+        <ol class="lp-rank">
+          <li><span class="lp-flag">CA</span><span class="lp-country">Canada</span><span class="lp-bar"><i class="lpw82"></i></span><b>82%</b></li>
+          <li><span class="lp-flag">DE</span><span class="lp-country">Germany</span><span class="lp-bar"><i class="lpw74"></i></span><b>74%</b></li>
+          <li><span class="lp-flag">AU</span><span class="lp-country">Australia</span><span class="lp-bar"><i class="lpw69"></i></span><b>69%</b></li>
+        </ol>
+        <p class="lp-card-foot">✔ Approved by a reviewer · each score is explained criterion by criterion, with its source</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="how" class="lp-section">
+  <h2>How it works</h2>
+  <div class="lp-steps">
+    <div class="lp-step"><span>1</span><h3>Apply</h3><p>Create an account, choose a category (skilled work, study, family or business) and fill in your details. You can save a draft and keep several applications.</p></div>
+    <div class="lp-step"><span>2</span><h3>Upload and pay</h3><p>Upload your supporting documents (PDF, JPG or PNG) and pay the fixed assessment fee.</p></div>
+    <div class="lp-step"><span>3</span><h3>Human review</h3><p>An assigned reviewer verifies your evidence, adjusts scores only with a written reason, and may ask you for more information.</p></div>
+    <div class="lp-step"><span>4</span><h3>Your report</h3><p>After the reviewer approves it, you see your top 3 destinations with scores, reasons and official sources.</p></div>
+  </div>
 </section>
-<section class="grid3">
-  <div class="card"><h3>1. Apply</h3><p>Choose a category (skilled work, study, family or business) and fill in your details.</p></div>
-  <div class="card"><h3>2. Pay and submit</h3><p>Upload supporting documents and pay a fixed assessment fee.</p></div>
-  <div class="card"><h3>3. Get your report</h3><p>A human reviewer verifies your evidence and releases a report with your top 3 destinations, explained criterion by criterion.</p></div>
+
+<section id="destinations" class="lp-section">
+  <h2>Destinations we assess</h2>
+  <ul class="lp-chips">
+    <li>Canada</li><li>Australia</li><li>United Kingdom</li><li>Germany</li><li>New Zealand</li><li>United States</li><li>Italy</li>
+  </ul>
 </section>
-<p class="muted">This service gives preliminary guidance only. It does not file visa applications and does not guarantee any immigration outcome.</p>
+
+<section id="pricing" class="lp-section">
+  <h2>Pricing</h2>
+  <div class="lp-price">
+    <div><strong>PKR <%= Number(fee).toLocaleString('en-US') %></strong><span>per application, fixed</span></div>
+    <ul>
+      <li>Scores for all 7 destinations in your category</li>
+      <li>Review and approval by a qualified assessor</li>
+      <li>Report with top 3 destinations, reasons and sources</li>
+    </ul>
+    <a class="lp-pill" href="/signup">Start your assessment</a>
+  </div>
+  <p class="lp-note">Payment in this demo is simulated; no real money is charged.</p>
+</section>
+
+<p class="lp-disclaimer">This service gives preliminary guidance only. It does not file visa applications, is not legal advice and does not guarantee any immigration outcome. Scoring rules are illustrative samples, not official criteria.</p>
 <%- include('partials/footer') %>

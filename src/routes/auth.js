@@ -1,6 +1,7 @@
 'use strict';
 const express = require('express');
 const auth = require('../services/auth');
+const catalog = require('../services/catalog');
 
 const router = express.Router();
 
@@ -8,7 +9,7 @@ const HOME = { customer: '/customer', reviewer: '/reviewer', owner: '/owner' };
 
 router.get('/', (req, res) => {
   if (req.user) return res.redirect(HOME[req.user.role]);
-  return res.render('index');
+  return res.render('index', { fee: catalog.getFee(req.app.locals.db) });
 });
 
 router.get('/signup', (req, res) => {

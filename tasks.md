@@ -91,7 +91,7 @@
 | **Cross-cutting** | | | | |
 | T-SEC-01 | CSRF, security headers, server-side RBAC (NFR-SEC-03, 06) | M2 | ✅ | ☐ |
 | T-TEST-01 | Automated unit and integration tests (56) | M4 | ✅ | ☐ |
-| T-UI-01 | Improved home and login page design | M3 | ⏳ | ☐ |
+| T-UI-01 | Improved home page and sliding login/sign-up page (responsive) | M3 | ✅ | ☐ |
 
 ## Operations
 | Task | Description | Owner | Status | Reviewed |

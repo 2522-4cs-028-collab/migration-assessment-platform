@@ -4,9 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= typeof title !== 'undefined' ? title + ' · ' : '' %>Migration Assessment Platform</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=<%= assetVersion %>">
+  <% if (typeof script !== 'undefined') { %><script src="/static/<%= script %>?v=<%= assetVersion %>" defer></script><% } %>
 </head>
-<body>
+<% const isBare = typeof bare !== 'undefined' && bare; %>
+<body<% if (typeof bodyClass !== 'undefined') { %> class="<%= bodyClass %>"<% } %>>
+<% if (!isBare) { %>
 <header class="topbar">
   <a class="brand" href="/">Migration <span>Assessment Platform</span></a>
   <% if (locals.user) { %>
@@ -25,5 +28,6 @@
   </div>
   <% } %>
 </header>
-<main class="container">
+<% } %>
+<main class="<%= isBare ? 'bare' : 'container' %>">
 <% if (locals.flash) { %><div class="flash" role="status"><%= flash %></div><% } %>

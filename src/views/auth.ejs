@@ -1,0 +1,70 @@
+<%
+  const isSignup = mode === 'signup';
+  const err = typeof errors !== 'undefined' && errors ? errors : {};
+  const vals = typeof values !== 'undefined' && values ? values : {};
+%>
+<%- include('partials/header', { title: isSignup ? 'Sign up' : 'Log in', bare: true, bodyClass: 'authbody', script: 'auth.js' }) %>
+<div class="auth-switch">
+  <a class="auth-home" href="/">← Migration Assessment Platform</a>
+  <div class="auth-box<%= isSignup ? ' sign-up-mode' : '' %>" id="authBox">
+    <div class="forms-container">
+      <div class="signin-signup">
+
+        <form class="sign-in-form" method="post" action="/login" aria-labelledby="signinTitle">
+          <h1 class="auth-title" id="signinTitle">Log in</h1>
+          <input type="hidden" name="_csrf" value="<%= preCsrf %>">
+          <% if (typeof error !== 'undefined' && error) { %><div class="auth-err" role="alert"><%= error %></div><% } %>
+          <label class="input-field"><span class="ico" aria-hidden="true">📧</span><span class="sr-only">Email</span>
+            <input type="email" name="email" placeholder="Email" value="<%= typeof email !== 'undefined' ? email : '' %>" required autocomplete="email"></label>
+          <label class="input-field"><span class="ico" aria-hidden="true">🔒</span><span class="sr-only">Password</span>
+            <input type="password" name="password" placeholder="Password" required autocomplete="current-password"></label>
+          <button class="auth-btn">Log in</button>
+          <p class="auth-hint">Customers, reviewers and the business owner all log in here.</p>
+          <p class="auth-alt">New customer? <a href="/signup" data-auth-mode="signup">Create an account</a></p>
+        </form>
+
+        <form class="sign-up-form" method="post" action="/signup" novalidate aria-labelledby="signupTitle">
+          <h1 class="auth-title" id="signupTitle">Sign up</h1>
+          <input type="hidden" name="_csrf" value="<%= preCsrf %>">
+          <label class="input-field"><span class="ico" aria-hidden="true">👤</span><span class="sr-only">Full name</span>
+            <input name="fullName" placeholder="Full name" value="<%= vals.fullName || '' %>" required maxlength="100" autocomplete="name"></label>
+          <% if (err.fullName) { %><div class="auth-err" role="alert"><%= err.fullName %></div><% } %>
+          <label class="input-field"><span class="ico" aria-hidden="true">📧</span><span class="sr-only">Email</span>
+            <input type="email" name="email" placeholder="Email" value="<%= vals.email || '' %>" required autocomplete="email"></label>
+          <% if (err.email) { %><div class="auth-err" role="alert"><%= err.email %></div><% } %>
+          <label class="input-field"><span class="ico" aria-hidden="true">🔒</span><span class="sr-only">Password (at least 8 characters)</span>
+            <input type="password" name="password" placeholder="Password (min 8 characters)" required minlength="8" autocomplete="new-password"></label>
+          <% if (err.password) { %><div class="auth-err" role="alert"><%= err.password %></div><% } %>
+          <label class="input-field"><span class="ico" aria-hidden="true">🔒</span><span class="sr-only">Confirm password</span>
+            <input type="password" name="confirm" placeholder="Confirm password" required autocomplete="new-password"></label>
+          <% if (err.confirm) { %><div class="auth-err" role="alert"><%= err.confirm %></div><% } %>
+          <button class="auth-btn">Sign up</button>
+          <p class="auth-hint">Sign-up creates a <strong>customer</strong> account. Reviewer accounts are created by the business owner.</p>
+          <p class="auth-alt">Already registered? <a href="/login" data-auth-mode="login">Log in</a></p>
+        </form>
+
+      </div>
+    </div>
+
+    <div class="panels-container">
+      <div class="panel left-panel">
+        <div class="content">
+          <h2>New here?</h2>
+          <p>Create a free account, fill in your profile and get your three best relocation destinations, reviewed by a qualified assessor.</p>
+          <a class="auth-btn transparent" href="/signup" data-auth-mode="signup">Sign up</a>
+        </div>
+      </div>
+      <div class="panel right-panel">
+        <div class="content">
+          <h2>Already have an account?</h2>
+          <p>Welcome back! Log in to track your applications and read your reports.</p>
+          <a class="auth-btn transparent" href="/login" data-auth-mode="login">Log in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="auth-foot">Preliminary assessments only. Not legal advice and no visa guarantee.</p>
+</div>
+</main>
+</body>
+</html>
