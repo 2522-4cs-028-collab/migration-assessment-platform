@@ -1,4 +1,19 @@
-# Design
+# Design – RPAP
+
+> Derived from SRS v1.0 §3.1 (architecture), §6 (data model), the FRD lifecycle and the access matrix (`docs/requirements/`). SRS §3.1 allows the team to substitute equivalent technologies. The final choices are recorded here.
+
+## 0. SRS reference architecture vs. implemented design
+| SRS §3.1 suggests | Implemented | Reason |
+|---|---|---|
+| SPA client (e.g. React), responsive from 360 px | Server-rendered EJS pages, responsive CSS | No build step; forms work without JavaScript; CSP without inline scripts |
+| REST API (Node.js/Express or Django) | Node.js 22+ / Express 5, form endpoints with server-side role and ownership checks | Same layer, simpler for a monolith |
+| Relational DB (e.g. PostgreSQL) | SQLite (`node:sqlite`) with constraints, foreign keys and transactions | Zero setup; swappable for PostgreSQL |
+| Private file storage | Private `uploads/` folder, served only through an authorised route | Same intent |
+| Payment gateway (test mode) | Built-in mock gateway | No provider selected yet (D-007) |
+| Email service, LLM API | Not in this release | FR-NOTIF (S) and the AI module (C) deferred |
+| Hosting with HTTPS | Vercel (HTTPS), or a local/Cloudflare Tunnel demo | See `docs/deployment.md` |
+
+The status mapping between the FRD's 9 statuses and the implemented statuses is in `specs.md` §2.
 
 ## 1. Architecture overview
 

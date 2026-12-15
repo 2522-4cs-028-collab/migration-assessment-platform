@@ -1,3 +1,5 @@
+> **Superseded:** the submitted requirements are the team's RPAP **BRD, FRD and SRS v1.0** in `docs/requirements/`. This earlier working draft is kept for history only.
+
 # Software Requirements Specification (SRS)
 ## Migration Assessment and Relocation Recommendation Platform
 
