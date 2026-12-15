@@ -1,0 +1,22 @@
+# Render Blueprint (optional permanent hosting). See docs/deployment.md, Option B.
+# Free plan note: the file system is temporary, so the SQLite database and uploads
+# are reset whenever the service restarts or redeploys. Accounts in SEED_* are re-created on start.
+services:
+  - type: web
+    name: migration-assessment-platform
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: SEED_OWNER_EMAIL
+        sync: false
+      - key: SEED_OWNER_PASSWORD
+        sync: false
+      - key: SEED_REVIEWER_EMAIL
+        sync: false
+      - key: SEED_REVIEWER_PASSWORD
+        sync: false

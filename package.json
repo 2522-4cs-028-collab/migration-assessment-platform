@@ -9,9 +9,11 @@
     "node": ">=22.5.0"
   },
   "scripts": {
-    "start": "node src/server.js",
+    "start": "node scripts/seed.js && node src/server.js",
+    "start:server": "node src/server.js",
     "seed": "node scripts/seed.js",
-    "test": "node --test --test-reporter=spec \"test/**/*.test.js\""
+    "test": "node --test --test-reporter=spec \"test/**/*.test.js\"",
+    "tunnel": "cloudflared tunnel --url http://localhost:3000"
   },
   "license": "UNLICENSED",
   "dependencies": {

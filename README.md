@@ -20,6 +20,8 @@ University Software Engineering project (4-person team), built with the AWS AI-D
 | [docs/decision-log.md](docs/decision-log.md) | Every agreed decision with date |
 | [docs/assignment-requirements.md](docs/assignment-requirements.md) | Assignment brief as numbered requirements |
 | [docs/aidlc-alignment.md](docs/aidlc-alignment.md) | How the team applies AI-DLC |
+| [docs/deployment.md](docs/deployment.md) | Going live: Cloudflare Tunnel (demo) or Render |
+| [docs/submission-guide.md](docs/submission-guide.md) | What to submit and how to give the live demo |
 
 ## Requirements
 - Node.js **22.5 or newer** (uses the built-in `node:sqlite`)
@@ -32,17 +34,13 @@ npm install
 copy .env.example .env
 ```
 
-Edit `.env`: set `SEED_OWNER_EMAIL` / `SEED_OWNER_PASSWORD` (and optionally the reviewer pair) to your own values. Passwords must be at least 8 characters. Then:
-
-```powershell
-npm run seed
-```
+Edit `.env`: set `SEED_OWNER_EMAIL` / `SEED_OWNER_PASSWORD` (and optionally the reviewer pair) to your own values. Passwords must be at least 8 characters. Then start the app (it creates the database, sample rules and these accounts automatically):
 
 ```powershell
 npm start
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. To share a public HTTPS link for a live demo, run `npm run tunnel` in a second terminal (see [docs/deployment.md](docs/deployment.md)).
 
 - **Customers** sign up on the site.
 - **Business Owner** logs in with the `SEED_OWNER_*` credentials.

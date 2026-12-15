@@ -47,7 +47,7 @@ Legend: ✅ done and verified · ⏳ pending (someone must do it) · ⚠ done wi
 | Check | Status |
 |---|:-:|
 | `npm install` completes with 0 vulnerabilities reported | ✅ |
-| `npm run seed` creates catalogue and staff accounts | ✅ |
+| `npm start` / `npm run seed` create catalogue and staff accounts | ✅ |
 | `npm start` serves the app on port 3000 | ✅ |
 
 ## 5. Test verification
@@ -92,7 +92,7 @@ Legend: ✅ done and verified · ⏳ pending (someone must do it) · ⚠ done wi
 | Check | Status |
 |---|:-:|
 | Runs locally on Node.js ≥ 22.5 with no external services | ✅ |
-| Public hosting | ⏳ Not required for the demo; would need HTTPS + `COOKIE_SECURE=1` |
+| Live link via Cloudflare Tunnel (`npm run tunnel`) or Render (`render.yaml`) – see docs/deployment.md | ⏳ to be started before the demo |
 | Repo pushed to GitHub | ⏳ |
 
 ## 10. Demo readiness
