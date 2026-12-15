@@ -1,6 +1,6 @@
 # Intent – Relocation Pathway Assessment Platform (RPAP)
 
-> Derived from the **BRD v1.0** (`docs/requirements/RPAP_BRD_Business_Requirements.pdf`). The FRD and SRS in the same folder refine it. This repository (`migration-assessment-platform`) is the RPAP implementation.
+> Derived from the **BRD v1.0** (`docs/requirements/RPAP_SRS_Complete_BRD_FRD_SRS.pdf`, Part A). Parts B (FRD) and C (SRS) of the same PDF refine it. This repository (`migration-assessment-platform`) is the RPAP implementation.
 
 ## 1. Product
 RPAP is a web application where customers pay for an assessment of possible relocation pathways. They submit profile information and supporting evidence. The system then:

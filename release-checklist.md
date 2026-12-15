@@ -7,7 +7,7 @@
 ## 1. Requirements and documents
 | Check | Status |
 |---|:-:|
-| BRD, FRD, SRS v1.0 in `docs/requirements/` | ✅ |
+| Combined SRS PDF (Part A BRD, Part B FRD, Part C SRS) in `docs/requirements/` | ✅ |
 | intent.md (from BRD) | ✅ |
 | specs.md (FRD + SRS, with per-requirement implementation status) | ✅ |
 | design.md (architecture, data model, lifecycle, access) | ✅ |

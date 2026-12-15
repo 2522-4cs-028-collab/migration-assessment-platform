@@ -18,7 +18,7 @@ University Software Engineering project (4-person team), built with the AWS AI-D
 | [tasks.md](tasks.md) | Phases, epics, tasks, dependencies, estimates, owners, status |
 | [test-results.md](test-results.md) | Test strategy and real test run results |
 | [release-checklist.md](release-checklist.md) | Release verification and known limitations |
-| [docs/requirements/](docs/requirements/) | **Submitted BRD, FRD and SRS v1.0 (RPAP, PDF)** |
+| [docs/requirements/](docs/requirements/) | **Submitted SRS (one PDF: Part A BRD, Part B FRD, Part C SRS with acceptance criteria)** |
 | [docs/decision-log.md](docs/decision-log.md) | Every agreed decision with date |
 | [docs/assignment-requirements.md](docs/assignment-requirements.md) | Assignment brief as numbered requirements |
 | [docs/aidlc-alignment.md](docs/aidlc-alignment.md) | How the team applies AI-DLC |
