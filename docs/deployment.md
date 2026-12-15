@@ -59,6 +59,19 @@ Limitations of the free plan
 
 ---
 
+## Option C – Vercel (always-on, no credit card)
+
+Uses `api/index.js` and `vercel.json` from the repo.
+
+1. Sign in at https://vercel.com with GitHub (Hobby plan, free).
+2. **Add New… → Project** → import `migration-assessment-platform`. Framework preset: **Other**. Leave build settings empty.
+3. Under **Environment Variables** add `SEED_OWNER_EMAIL`, `SEED_OWNER_PASSWORD`, `SEED_REVIEWER_EMAIL`, `SEED_REVIEWER_PASSWORD` (passwords ≥ 8 characters).
+4. Click **Deploy**. The URL (`https://<project>.vercel.app`) is shown when it finishes.
+
+Limitations: Vercel runs the app as a serverless function and only `/tmp` is writable, so the database, sessions and uploads are **temporary**. When the function restarts (after some idle time, on redeploy, or occasionally under load) customer data is lost and users must log in again. Staff accounts and sample rules are re-created automatically. Fine for a demo; not for real customers.
+
+---
+
 ## Live demo checklist
 - [ ] `npm test` passes (56/56) on the machine you demo from
 - [ ] App started with `npm start`; owner and reviewer can log in
