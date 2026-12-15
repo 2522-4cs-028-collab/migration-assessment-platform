@@ -6,3 +6,10 @@ uploads/
 *.db-journal
 coverage/
 *.local.txt
+
+# Local-only files (not part of the submission)
+PROJECT-CONTEXT-PROMPT.md
+docs/submission-guide.md
+docs/SRS.md
+.claude/skills/
+.claude/launch.json

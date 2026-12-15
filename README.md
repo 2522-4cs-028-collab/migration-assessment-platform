@@ -19,12 +19,10 @@ University Software Engineering project (4-person team), built with the AWS AI-D
 | [test-results.md](test-results.md) | Test strategy and real test run results |
 | [release-checklist.md](release-checklist.md) | Release verification and known limitations |
 | [docs/requirements/](docs/requirements/) | **Submitted BRD, FRD and SRS v1.0 (RPAP, PDF)** |
-| [docs/SRS.md](docs/SRS.md) | Earlier working draft (superseded) |
 | [docs/decision-log.md](docs/decision-log.md) | Every agreed decision with date |
 | [docs/assignment-requirements.md](docs/assignment-requirements.md) | Assignment brief as numbered requirements |
 | [docs/aidlc-alignment.md](docs/aidlc-alignment.md) | How the team applies AI-DLC |
 | [docs/deployment.md](docs/deployment.md) | Going live: Cloudflare Tunnel (demo) or Render |
-| [docs/submission-guide.md](docs/submission-guide.md) | What to submit and how to give the live demo |
 
 ## Requirements
 - Node.js **22.5 or newer** (uses the built-in `node:sqlite`)

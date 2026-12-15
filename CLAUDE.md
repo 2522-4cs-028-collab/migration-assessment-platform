@@ -9,7 +9,7 @@ University Software Engineering project: a web platform that assesses customers'
 - Business logic lives in `src/domain` (pure, unit-tested) and `src/services` (authorization + transactions + audit). Routes stay thin.
 - Every object access must go through the service-level ownership/assignment checks; forbidden objects return 404.
 - Form fields keyed by numeric IDs must use a `k` prefix (`c[k12]`), because the body parser turns numeric keys into arrays.
-- Keep the six root artifacts (`intent.md`, `specs.md`, `design.md`, `tasks.md`, `test-results.md`, `release-checklist.md`) and `docs/SRS.md` in sync with changes. Never mark a test passed unless it was run.
+- Keep the six root artifacts (`intent.md`, `specs.md`, `design.md`, `tasks.md`, `test-results.md`, `release-checklist.md`) and `docs/requirements/` (BRD, FRD, SRS) in sync with changes. Never mark a test passed unless it was run.
 - Scoring rules are illustrative samples; never present them as official immigration criteria.
 
 ## Agent skills

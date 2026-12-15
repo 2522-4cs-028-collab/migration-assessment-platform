@@ -59,4 +59,4 @@ Team size: 4–5 members.
 | S-02 | D-001 (GitHub repository) |
 | B-09 | D-009 (Reviewer approves and releases, audit-logged) |
 | A-08 | D-015 (optional AI agent deferred) |
-| A-01…A-07, S-01…S-08 | Implemented in release 1.0; see `docs/SRS.md` traceability table and `release-checklist.md` |
+| A-01…A-07, S-01…S-08 | Implemented in release 1.0; see `docs/requirements/` (SRS §11 traceability), `specs.md` and `release-checklist.md` |
