@@ -57,6 +57,7 @@ function createApp({ db, uploadDir, cookieSecure = false }) {
     res.locals.user = req.user;
     res.locals.csrf = session?.csrf || '';
     res.locals.flash = req.query.msg ? String(req.query.msg).slice(0, 200) : null;
+    res.locals.path = req.path;
     next();
   });
 

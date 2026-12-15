@@ -267,8 +267,8 @@ test('TC-OWN-01 owner dashboard shows totals for done and in-process assessments
   const s = require('../../src/services/applications').ownerStats(server.db);
   assert.ok(s.done >= 1, 'at least the e2e application is done');
   assert.ok(s.inProcess >= 1);
-  assert.match(page.text, new RegExp(`<b>${s.done}</b><span>Completed`));
-  assert.match(page.text, new RegExp(`<b>${s.inProcess}</b><span>In process`));
+  assert.match(page.text, new RegExp(`<span>Completed</span>(?:<span class="kpi-go">[\\s\\S]*?</span>)?</span><b>${s.done}</b>`));
+  assert.match(page.text, new RegExp(`<span>In process</span>(?:<span class="kpi-go">[\\s\\S]*?</span>)?</span><b>${s.inProcess}</b>`));
 });
 
 test('TC-OWN-02 owner creates and deactivates a reviewer account', async () => {

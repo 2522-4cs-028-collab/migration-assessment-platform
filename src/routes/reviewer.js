@@ -11,7 +11,9 @@ router.use(requireRole('reviewer'));
 router.get('/', (req, res) => {
   const list = apps.listForReviewer(req.app.locals.db, req.user.id);
   const counts = list.reduce((m, a) => { m[a.status] = (m[a.status] || 0) + 1; return m; }, {});
-  res.render('reviewer/dashboard', { applications: list, counts });
+  const TABS = ['review', 'waiting', 'release', 'done'];
+  const tab = TABS.includes(req.query.tab) ? req.query.tab : 'review';
+  res.render('reviewer/dashboard', { applications: list, counts, tab });
 });
 
 function renderReview(req, res, app, extra = {}) {

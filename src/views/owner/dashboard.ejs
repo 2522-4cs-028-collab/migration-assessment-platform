@@ -1,25 +1,50 @@
 <%- include('../partials/header', { title: 'Business dashboard' }) %>
-<h1>Business dashboard</h1>
-<section class="stats">
-  <div class="stat"><b><%= stats.customers %></b><span>Customers</span></div>
-  <div class="stat"><b><%= stats.total %></b><span>Applications</span></div>
-  <div class="stat"><b><%= stats.done %></b><span>Completed (released)</span></div>
-  <div class="stat"><b><%= stats.inProcess %></b><span>In process</span></div>
-  <div class="stat"><b><%= (stats.byStatus.submitted||0) %></b><span>Waiting for reviewer</span></div>
-  <div class="stat"><b><%= stats.awaitingPayment %></b><span>Draft / unpaid</span></div>
-  <div class="stat"><b><%= stats.rejected %></b><span>Rejected</span></div>
-  <div class="stat"><b>PKR <%= stats.revenue.toLocaleString('en-US') %></b><span>Paid (demo)</span></div>
+<div class="dash-head">
+  <div>
+    <h1>Business dashboard</h1>
+    <p class="muted">Applications, reviewers and income at a glance.</p>
+  </div>
+  <div class="actions">
+    <a class="pill pill-green" href="/owner/reviewers"><%- include('../partials/icon', { name: 'users' }) %>Reviewers</a>
+    <a class="pill pill-line" href="/owner/config"><%- include('../partials/icon', { name: 'sliders' }) %>Score configuration</a>
+  </div>
+</div>
+<section class="bento4">
+  <a class="kpi kpi-hero" href="/owner#apps"><span class="kpi-top"><span>Applications</span><span class="kpi-go"><%- include('../partials/icon', { name: 'arrow' }) %></span></span><b><%= stats.total %></b><small><%= stats.customers %> customers</small></a>
+  <a class="kpi" href="/owner?status=submitted#apps"><span class="kpi-top"><span>Waiting for reviewer</span></span><b><%= (stats.byStatus.submitted||0) %></b><small>Paid, not yet assigned</small></a>
+  <div class="kpi"><span class="kpi-top"><span>In process</span></span><b><%= stats.inProcess %></b><small>Being reviewed</small></div>
+  <a class="kpi" href="/owner?status=report_released#apps"><span class="kpi-top"><span>Completed</span></span><b><%= stats.done %></b><small>Reports released</small></a>
 </section>
-<section class="card">
-  <h2>Paid applications by category</h2>
-  <div class="bars">
-  <% const maxN = Math.max(1, ...stats.byCategory.map(x => x.n)); stats.byCategory.forEach(x => { %>
-    <div class="bar"><span><%= x.name %></span><div class="track"><div class="fill w<%= Math.round(x.n / maxN * 10) * 10 %>"></div></div><b><%= x.n %></b></div>
-  <% }) %>
+<section class="bento2">
+  <div class="panel-card">
+    <div class="panel-head"><h2>Paid applications by category</h2></div>
+    <% const maxN = Math.max(1, ...stats.byCategory.map(x => x.n)); %>
+    <% if (!stats.byCategory.length) { %><p class="muted">No paid applications yet.</p><% } else { %>
+    <ul class="vbars">
+      <% stats.byCategory.forEach(x => { const h = Math.round(x.n / maxN * 10) * 10; %>
+      <li><span class="vbar"><i class="h<%= h %>"></i></span><b><%= x.n %></b><small><%= x.name %></small></li>
+      <% }) %>
+    </ul>
+    <% } %>
+  </div>
+  <div class="stack">
+    <div class="panel-card panel-dark">
+      <h2>Paid (demo)</h2>
+      <p class="big">PKR <%= stats.revenue.toLocaleString('en-US') %></p>
+      <p>Payments in this demo are simulated.</p>
+    </div>
+    <div class="panel-card">
+      <h2>Other statuses</h2>
+      <dl class="mini">
+        <dt>Draft / unpaid</dt><dd><%= stats.awaitingPayment %></dd>
+        <dt>Rejected</dt><dd><%= stats.rejected %></dd>
+        <dt>Active reviewers</dt><dd><%= reviewers.length %></dd>
+      </dl>
+    </div>
   </div>
 </section>
-<section class="card">
-  <div class="pagehead">
+<section class="panel-card" id="apps">
+  <div class="panel-head">
     <h2>Applications</h2>
     <form method="get" action="/owner" class="inline">
       <select name="status" aria-label="Filter by status">

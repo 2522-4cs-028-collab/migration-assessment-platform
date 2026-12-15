@@ -7,26 +7,56 @@
   <link rel="stylesheet" href="/static/style.css?v=<%= assetVersion %>">
   <% if (typeof script !== 'undefined') { %><script src="/static/<%= script %>?v=<%= assetVersion %>" defer></script><% } %>
 </head>
-<% const isBare = typeof bare !== 'undefined' && bare; %>
-<body<% if (typeof bodyClass !== 'undefined') { %> class="<%= bodyClass %>"<% } %>>
-<% if (!isBare) { %>
+<% const isBare = typeof bare !== 'undefined' && bare; const shell = !isBare && locals.user; %>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %><%= shell ? ' appbody' : '' %>">
+<% if (shell) {
+  const NAV = {
+    customer: [['Dashboard', '/customer', 'home'], ['New assessment', '/customer/applications/new', 'plus'], ['Profile', '/customer/profile', 'user']],
+    reviewer: [['Review queue', '/reviewer', 'queue']],
+    owner: [['Dashboard', '/owner', 'home'], ['Score configuration', '/owner/config', 'sliders'], ['Reviewers', '/owner/reviewers', 'users'], ['Audit log', '/owner/audit', 'log']],
+  }[user.role] || [];
+  const here = locals.path || '';
+  const active = NAV.map((n) => n[1]).filter((h) => here === h || here.startsWith(h + '/')).sort((a, b) => b.length - a.length)[0];
+  const roleName = { customer: 'Customer', reviewer: 'Reviewer', owner: 'Business Owner' }[user.role];
+  const initials = String(user.fullName || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+%>
+<div class="shell">
+  <aside class="side" aria-label="Primary">
+    <a class="side-brand" href="/"><span class="side-logo">✈</span><span>Migration<small>Assessment Platform</small></span></a>
+    <nav aria-label="Main menu">
+      <p class="side-label">Menu</p>
+      <ul>
+      <% NAV.forEach(([label, href, ico]) => { %>
+        <li><a href="<%= href %>"<%- href === active ? ' class="on" aria-current="page"' : '' %>><%- include('icon', { name: ico }) %><span><%= label %></span></a></li>
+      <% }) %>
+      </ul>
+    </nav>
+    <div class="side-promo">
+      <% if (user.role === 'customer') { %>
+        <b>Find your top 3 destinations</b><span>Fill in your details, upload documents and pay once.</span><a href="/customer/applications/new">Start an assessment</a>
+      <% } else if (user.role === 'reviewer') { %>
+        <b>You approve every report</b><span>Nothing reaches a customer until you release it.</span><a href="/reviewer">Open my queue</a>
+      <% } else { %>
+        <b>Sample scoring rules</b><span>Weights and criteria are illustrative and editable.</span><a href="/owner/config">Open configuration</a>
+      <% } %>
+    </div>
+  </aside>
+  <div class="maincol">
+    <header class="appbar">
+      <a class="appbar-brand" href="/"><span class="side-logo">✈</span>Migration</a>
+      <span class="role-chip"><%= roleName %></span>
+      <div class="me">
+        <span class="avatar" aria-hidden="true"><%= initials %></span>
+        <span class="me-text"><b><%= user.fullName %></b><small><%= roleName %></small></span>
+        <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="iconbtn" title="Log out"><%- include('icon', { name: 'out' }) %><span class="sr-only">Log out</span></button></form>
+      </div>
+    </header>
+    <nav class="mobnav" aria-label="Main menu (mobile)">
+      <% NAV.forEach(([label, href, ico]) => { %><a href="<%= href %>"<%- href === active ? ' class="on" aria-current="page"' : '' %>><%- include('icon', { name: ico }) %><span><%= label %></span></a><% }) %>
+    </nav>
+<% } else if (!isBare) { %>
 <header class="topbar">
   <a class="brand" href="/">Migration <span>Assessment Platform</span></a>
-  <% if (locals.user) { %>
-  <nav>
-    <% if (user.role === 'customer') { %>
-      <a href="/customer">My applications</a><a href="/customer/applications/new">New assessment</a><a href="/customer/profile">Profile</a>
-    <% } else if (user.role === 'reviewer') { %>
-      <a href="/reviewer">My queue</a>
-    <% } else if (user.role === 'owner') { %>
-      <a href="/owner">Dashboard</a><a href="/owner/config">Score configuration</a><a href="/owner/reviewers">Reviewers</a><a href="/owner/audit">Audit log</a>
-    <% } %>
-  </nav>
-  <div class="who">
-    <span><%= user.fullName %> · <em><%= { customer: 'Customer', reviewer: 'Reviewer', owner: 'Business Owner' }[user.role] %></em></span>
-    <form method="post" action="/logout" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link">Log out</button></form>
-  </div>
-  <% } %>
 </header>
 <% } %>
 <main class="<%= isBare ? 'bare' : 'container' %>">

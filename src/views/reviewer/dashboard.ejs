@@ -1,22 +1,61 @@
-<%- include('../partials/header', { title: 'Reviewer queue' }) %>
-<h1>My assessment queue</h1>
-<section class="stats">
-  <div class="stat"><b><%= counts.under_review||0 %></b><span>To review</span></div>
-  <div class="stat"><b><%= counts.info_requested||0 %></b><span>Waiting for customer</span></div>
-  <div class="stat"><b><%= counts.assessed||0 %></b><span>Awaiting my release</span></div>
-  <div class="stat"><b><%= counts.report_released||0 %></b><span>Released</span></div>
+<%- include('../partials/header', { title: 'Review queue' }) %>
+<%
+  const GROUPS = {
+    review: { label: 'To review', st: ['submitted', 'under_review'] },
+    waiting: { label: 'Waiting for customer', st: ['info_requested'] },
+    release: { label: 'Ready to release', st: ['assessed'] },
+    done: { label: 'Done', st: ['report_released', 'rejected', 'cancelled'] },
+  };
+  const n = (k) => applications.filter(a => GROUPS[k].st.includes(a.status)).length;
+  const rows = applications.filter(a => GROUPS[tab].st.includes(a.status));
+  const ago = (t) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(t.replace(' ', 'T') + (t.endsWith('Z') ? '' : 'Z'))) / 60000)); return m < 60 ? m + 'm' : m < 1440 ? Math.round(m / 60) + 'h' : Math.round(m / 1440) + 'd'; };
+%>
+<div class="dash-head">
+  <div>
+    <h1>Review queue</h1>
+    <p class="muted">Applications assigned to you. Every report is released only by you, never automatically.</p>
+  </div>
+</div>
+
+<section class="bento4">
+  <a class="kpi kpi-hero" href="/reviewer?tab=review"><span class="kpi-top"><span>To review</span><span class="kpi-go"><%- include('../partials/icon', { name: 'arrow' }) %></span></span><b><%= n('review') %></b><small>Score evidence and criteria</small></a>
+  <a class="kpi" href="/reviewer?tab=waiting"><span class="kpi-top"><span>Waiting for customer</span></span><b><%= n('waiting') %></b><small>Information requested</small></a>
+  <a class="kpi<%= n('release') ? ' kpi-warn' : '' %>" href="/reviewer?tab=release"><span class="kpi-top"><span>Ready to release</span></span><b><%= n('release') %></b><small>Draft report needs your approval</small></a>
+  <a class="kpi" href="/reviewer?tab=done"><span class="kpi-top"><span>Released</span></span><b><%= counts.report_released||0 %></b><small>Reports approved by you</small></a>
 </section>
-<% if (applications.length === 0) { %><p class="muted">No applications are assigned to you yet.</p><% } else { %>
-<table>
-  <thead><tr><th>#</th><th>Customer</th><th>Category</th><th>Status</th><th>Updated</th><th></th></tr></thead>
-  <tbody>
-  <% applications.forEach(a => { %>
-    <tr><td><%= a.id %></td><td><%= a.customer_name %></td><td><%= a.category_name %></td>
-      <td><%- include('../partials/status', { s: a.status }) %></td><td><%= a.updated_at.slice(0,16) %></td>
-      <td><a href="/reviewer/applications/<%= a.id %>">Open</a>
-        <% if (['assessed','report_released'].includes(a.status)) { %> · <a href="/reviewer/applications/<%= a.id %>/report">Report</a><% } %></td></tr>
-  <% }) %>
-  </tbody>
-</table>
-<% } %>
+
+<section class="queue">
+  <div class="queue-tabs" role="tablist" aria-label="Queue filter">
+    <% Object.entries(GROUPS).forEach(([k, g]) => { %>
+      <a role="tab" href="/reviewer?tab=<%= k %>" aria-selected="<%= k === tab %>"<%- k === tab ? ' class="on"' : '' %>><%= g.label %> <span class="count"><%= n(k) %></span></a>
+    <% }) %>
+  </div>
+  <% if (rows.length === 0) { %>
+    <p class="queue-empty muted"><%= applications.length ? 'Nothing in this list.' : 'No applications are assigned to you yet.' %></p>
+  <% } else { %>
+  <ul class="queue-list">
+    <% rows.forEach(a => { %>
+    <li>
+      <span class="row-ico"><%- include('../partials/icon', { name: 'doc' }) %></span>
+      <a class="row-main" href="/reviewer/applications/<%= a.id %>"><b>#<%= a.id %> · <%= a.category_name %> <%- include('../partials/status', { s: a.status }) %></b><small><%= a.customer_name %></small></a>
+      <span class="row-time" title="Last updated <%= a.updated_at.slice(0,16) %>"><%= ago(a.updated_at) %></span>
+      <span class="row-btns">
+        <% if (a.status === 'assessed') { %>
+          <a class="qbtn qbtn-no" href="/reviewer/applications/<%= a.id %>" title="Reopen or reject application <%= a.id %>"><%- include('../partials/icon', { name: 'x' }) %><span class="sr-only">Reopen or reject application <%= a.id %></span></a>
+          <a class="qbtn qbtn-ok" href="/reviewer/applications/<%= a.id %>/report" title="Check the draft report and release it"><%- include('../partials/icon', { name: 'check' }) %><span class="sr-only">Check and release report for application <%= a.id %></span></a>
+        <% } else if (['under_review', 'info_requested'].includes(a.status)) { %>
+          <a class="qbtn qbtn-no" href="/reviewer/applications/<%= a.id %>" title="Request information or reject application <%= a.id %>"><%- include('../partials/icon', { name: 'x' }) %><span class="sr-only">Request information or reject application <%= a.id %></span></a>
+          <a class="qbtn qbtn-go" href="/reviewer/applications/<%= a.id %>#scoring" title="Score application <%= a.id %>"><%- include('../partials/icon', { name: 'arrow' }) %><span class="sr-only">Score application <%= a.id %></span></a>
+        <% } else if (a.status === 'report_released') { %>
+          <a class="pill pill-line pill-sm" href="/reviewer/applications/<%= a.id %>/report">Report</a>
+        <% } else { %>
+          <a class="pill pill-line pill-sm" href="/reviewer/applications/<%= a.id %>">Open</a>
+        <% } %>
+      </span>
+    </li>
+    <% }) %>
+  </ul>
+  <% } %>
+  <p class="queue-foot">✓ opens the draft report: you confirm and release it there. ✗ opens the application to request information, reopen or reject with a reason.</p>
+</section>
 <%- include('../partials/footer') %>

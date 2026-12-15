@@ -1,33 +1,76 @@
-<%- include('../partials/header', { title: 'My applications' }) %>
-<div class="pagehead">
-  <h1>My applications</h1>
-  <a class="btn" href="/customer/applications/new">+ New assessment</a>
+<%- include('../partials/header', { title: 'Dashboard' }) %>
+<%
+  const inReview = (counts.submitted||0)+(counts.under_review||0)+(counts.assessed||0);
+  const action = applications.find(a => a.status === 'info_requested') || applications.find(a => a.status === 'payment_pending') || applications.find(a => a.status === 'draft');
+  const ready = applications.find(a => a.status === 'report_released');
+%>
+<div class="dash-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">Your relocation assessments, from first draft to released report.</p>
+  </div>
+  <div class="actions">
+    <a class="pill pill-green" href="/customer/applications/new"><%- include('../partials/icon', { name: 'plus' }) %>New assessment</a>
+    <a class="pill pill-line" href="/customer/profile"><%- include('../partials/icon', { name: 'user' }) %>My profile</a>
+  </div>
 </div>
 <% if (!hasProfile) { %><div class="notice">Complete your <a href="/customer/profile">profile</a> before starting an assessment.</div><% } %>
-<section class="stats">
-  <div class="stat"><b><%= applications.length %></b><span>Total</span></div>
-  <div class="stat"><b><%= (counts.submitted||0)+(counts.under_review||0)+(counts.info_requested||0)+(counts.assessed||0) %></b><span>In review</span></div>
-  <div class="stat"><b><%= counts.info_requested||0 %></b><span>Need your action</span></div>
-  <div class="stat"><b><%= counts.report_released||0 %></b><span>Reports ready</span></div>
+
+<section class="bento4">
+  <a class="kpi kpi-hero" href="#apps"><span class="kpi-top"><span>Total applications</span><span class="kpi-go"><%- include('../partials/icon', { name: 'arrow' }) %></span></span><b><%= applications.length %></b><small>All assessments you have created</small></a>
+  <div class="kpi"><span class="kpi-top"><span>In review</span></span><b><%= inReview %></b><small>With a qualified reviewer</small></div>
+  <div class="kpi<%= counts.info_requested ? ' kpi-warn' : '' %>"><span class="kpi-top"><span>Need your action</span></span><b><%= counts.info_requested||0 %></b><small>Reviewer asked for information</small></div>
+  <div class="kpi"><span class="kpi-top"><span>Reports ready</span></span><b><%= counts.report_released||0 %></b><small>Approved and released to you</small></div>
 </section>
-<% if (applications.length === 0) { %>
-  <p class="muted">You have no applications yet.</p>
-<% } else { %>
-<table>
-  <thead><tr><th>#</th><th>Category</th><th>Status</th><th>Created</th><th></th></tr></thead>
-  <tbody>
-  <% applications.forEach(a => { %>
-    <tr>
-      <td><%= a.id %></td><td><%= a.category_name %></td>
-      <td><%- include('../partials/status', { s: a.status }) %></td>
-      <td><%= a.created_at.slice(0,10) %></td>
-      <td>
-        <a href="/customer/applications/<%= a.id %>">Open</a>
-        <% if (a.status === 'report_released') { %> · <a href="/customer/applications/<%= a.id %>/report">View report</a><% } %>
-      </td>
-    </tr>
-  <% }) %>
-  </tbody>
-</table>
-<% } %>
+
+<section class="bento2">
+  <div class="panel-card" id="apps">
+    <div class="panel-head"><h2>My applications</h2><a class="pill pill-line pill-sm" href="/customer/applications/new"><%- include('../partials/icon', { name: 'plus' }) %>New</a></div>
+    <% if (applications.length === 0) { %>
+      <p class="muted">You have no applications yet. Start your first assessment to get three recommended destinations.</p>
+    <% } else { %>
+    <ul class="rows">
+      <% applications.forEach(a => { %>
+      <li>
+        <span class="row-ico"><%- include('../partials/icon', { name: 'doc' }) %></span>
+        <span class="row-main"><b><%= a.category_name %></b><small>Application #<%= a.id %> · created <%= a.created_at.slice(0,10) %></small></span>
+        <%- include('../partials/status', { s: a.status }) %>
+        <span class="row-act">
+          <a href="/customer/applications/<%= a.id %>">Open</a>
+          <% if (a.status === 'report_released') { %><a class="strong" href="/customer/applications/<%= a.id %>/report">View report</a><% } %>
+        </span>
+      </li>
+      <% }) %>
+    </ul>
+    <% } %>
+  </div>
+  <div class="stack">
+    <div class="panel-card">
+      <h2>Next step</h2>
+      <% if (!hasProfile) { %>
+        <p class="next-title">Complete your profile</p><p class="muted">We need your contact and personal details first.</p>
+        <a class="pill pill-green" href="/customer/profile">Open profile</a>
+      <% } else if (action) { %>
+        <p class="next-title"><%= { info_requested: 'Send the requested information', payment_pending: 'Finish your payment', draft: 'Finish your draft' }[action.status] %></p>
+        <p class="muted">Application #<%= action.id %> · <%= action.category_name %></p>
+        <a class="pill pill-green" href="/customer/applications/<%= action.id %>">Continue</a>
+      <% } else if (inReview) { %>
+        <p class="next-title">Nothing to do right now</p><p class="muted">A reviewer is checking your application. You will see the report here once it is approved.</p>
+      <% } else { %>
+        <p class="next-title">Start an assessment</p><p class="muted">Choose a category and fill in your details.</p>
+        <a class="pill pill-green" href="/customer/applications/new">Start</a>
+      <% } %>
+    </div>
+    <div class="panel-card panel-dark">
+      <h2>Latest report</h2>
+      <% if (ready) { %>
+        <p class="next-title">#<%= ready.id %> · <%= ready.category_name %></p>
+        <p>Your top three destinations, approved by a reviewer.</p>
+        <a class="pill pill-white" href="/customer/applications/<%= ready.id %>/report">View report</a>
+      <% } else { %>
+        <p>No report yet. Reports appear here only after a human reviewer approves them.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
 <%- include('../partials/footer') %>
