@@ -2,6 +2,16 @@
 
 University Software Engineering project: a web platform that assesses customers' migration pathways and recommends three relocation destinations, with mandatory human review before any report is released.
 
+## Project rules
+
+- **What to build** comes only from the assignment brief (`docs/assignment-requirements.md`) and `docs/decision-log.md`. **How to build** follows AWS AI-DLC (`docs/aidlc-alignment.md`): AI proposes, people validate.
+- Stack: Node.js ≥ 22.5, Express 5, EJS, built-in `node:sqlite`, Multer. Commands: `npm start`, `npm run seed`, `npm test`.
+- Business logic lives in `src/domain` (pure, unit-tested) and `src/services` (authorization + transactions + audit). Routes stay thin.
+- Every object access must go through the service-level ownership/assignment checks; forbidden objects return 404.
+- Form fields keyed by numeric IDs must use a `k` prefix (`c[k12]`), because the body parser turns numeric keys into arrays.
+- Keep the six root artifacts (`intent.md`, `specs.md`, `design.md`, `tasks.md`, `test-results.md`, `release-checklist.md`) and `docs/SRS.md` in sync with changes. Never mark a test passed unless it was run.
+- Scoring rules are illustrative samples; never present them as official immigration criteria.
+
 ## Agent skills
 
 ### Issue tracker

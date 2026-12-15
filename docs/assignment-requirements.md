@@ -58,3 +58,5 @@ Team size: 4–5 members.
 | A-06, A-07, B-08 | D-010 (hybrid scoring: configured rules, system suggestion, reviewer verification/override) |
 | S-02 | D-001 (GitHub repository) |
 | B-09 | D-009 (Reviewer approves and releases, audit-logged) |
+| A-08 | D-015 (optional AI agent deferred) |
+| A-01…A-07, S-01…S-08 | Implemented in release 1.0; see `docs/SRS.md` traceability table and `release-checklist.md` |
