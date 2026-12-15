@@ -2,7 +2,7 @@
 const auth = require('./services/auth');
 
 /**
- * Create the owner and reviewer accounts from SEED_* environment variables if they do not exist.
+ * Create the owner, reviewer and optional demo customer accounts from SEED_* environment variables if they do not exist.
  * Used by `npm run seed` and by the Vercel entry point (whose database starts empty).
  * Returns true when every configured account is valid.
  */
@@ -11,6 +11,8 @@ function ensureStaffAccounts(db, log = console.log) {
   const accounts = [
     ['SEED_OWNER_EMAIL', 'SEED_OWNER_PASSWORD', 'Business Owner', 'owner'],
     ['SEED_REVIEWER_EMAIL', 'SEED_REVIEWER_PASSWORD', 'Demo Reviewer', 'reviewer'],
+    // Optional ready-made customer for demos; other customers still sign up themselves.
+    ['SEED_CUSTOMER_EMAIL', 'SEED_CUSTOMER_PASSWORD', 'Demo Customer', 'customer'],
   ];
   for (const [emailVar, passVar, fullName, role] of accounts) {
     const email = process.env[emailVar];

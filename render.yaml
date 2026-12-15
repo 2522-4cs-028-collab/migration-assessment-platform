@@ -22,3 +22,7 @@ services:
         sync: false
       - key: SEED_REVIEWER_PASSWORD
         sync: false
+      - key: SEED_CUSTOMER_EMAIL
+        sync: false
+      - key: SEED_CUSTOMER_PASSWORD
+        sync: false

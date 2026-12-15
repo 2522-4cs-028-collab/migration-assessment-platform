@@ -70,6 +70,7 @@ Legend: ✅ done and verified · ⏳ pending (someone must do it) · ⚠ done wi
 | `PORT` | HTTP port (default 3000) | ✅ |
 | `SEED_OWNER_EMAIL`, `SEED_OWNER_PASSWORD` | Owner account created by `npm run seed` | ✅ |
 | `SEED_REVIEWER_EMAIL`, `SEED_REVIEWER_PASSWORD` | Optional demo reviewer | ✅ |
+| `SEED_CUSTOMER_EMAIL`, `SEED_CUSTOMER_PASSWORD` | Optional ready-made demo customer | ✅ |
 | `COOKIE_SECURE` | `1` when served over HTTPS | ✅ |
 | `DB_PATH`, `UPLOAD_DIR` | Optional custom locations | ✅ |
 | `.env` is git-ignored; only `.env.example` with placeholders is committed | ✅ |
