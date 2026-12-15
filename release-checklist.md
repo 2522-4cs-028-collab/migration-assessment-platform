@@ -29,7 +29,7 @@ Legend: ✅ done and verified · ⏳ pending (someone must do it) · ⚠ done wi
 | `intent.md` | ✅ |
 | `specs.md` | ✅ |
 | `design.md` (architecture, ERD, sequence/state/use-case diagrams, security) | ✅ |
-| `tasks.md` | ✅ (member names pending) |
+| `tasks.md` | ✅ |
 | `test-results.md` (real run output only) | ✅ |
 | `release-checklist.md` (this file) | ✅ |
 | `README.md` (setup, run, test, demo script) | ✅ |
@@ -115,7 +115,7 @@ Legend: ✅ done and verified · ⏳ pending (someone must do it) · ⚠ done wi
 ## 12. Final release approval
 | Role | Name | Decision | Date |
 |---|---|---|---|
-| Product Owner (M1) | _pending_ | ☐ Approve ☐ Reject | |
-| QA lead (M4) | _pending_ | ☐ Evidence accepted | |
+| Product Owner (M1) | Muhammad Hasan Najeeb | ☐ Approve ☐ Reject | |
+| QA lead (M4) | Muneeb Jilani | ☐ Evidence accepted | |
 
 Release is approved only when the Product Owner ticks **Approve** after reviewing the evidence above.

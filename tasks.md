@@ -1,13 +1,13 @@
 # Tasks
 
-**Team:** 4 members. Names are pending (decision D-013); roles follow the course's AI-DLC roles:
+**Team:** 4 members (decision D-013); roles follow the course's AI-DLC roles:
 
-| Member | Roles |
-|---|---|
-| M1 | Product Owner / Client + Business Analyst |
-| M2 | Architect / Developer (backend, database, security) |
-| M3 | Developer (frontend, integration) + Operations / Coordinator |
-| M4 | QA / Evaluation lead + Domain assessor / Source owner |
+| Member | Name | Roles |
+|---|---|---|
+| M1 | Muhammad Hasan Najeeb | Product Owner / Client + Business Analyst |
+| M2 | Muhammad Umer | Architect / Developer (backend, database, security) |
+| M3 | Rehan Ahmed | Developer (frontend, integration) + Operations / Coordinator |
+| M4 | Muneeb Jilani | QA / Evaluation lead + Domain assessor / Source owner |
 
 **Status legend:** ✅ Done (implemented and automatically tested) · 👀 Needs human review (AI-drafted; the owner must review and accept) · ⏳ To do · ⏸ Deferred.
 
@@ -105,6 +105,5 @@
 | T-93 | Demo rehearsal and university submission | T-92 | M | 2 | All | ⏳ | ☐ |
 
 ## Remaining to-do before submission
-1. Fill in member names for M1–M4 (D-013).
-2. T-83 manual browser run-through and T-84 peer review; tick "Reviewed" boxes honestly.
-3. T-92 push and Product Owner sign-off in `release-checklist.md`.
+1. T-83 manual browser run-through and T-84 peer review; tick "Reviewed" boxes honestly.
+2. T-92 push and Product Owner sign-off in `release-checklist.md`.

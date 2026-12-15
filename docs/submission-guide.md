@@ -23,7 +23,7 @@ Yeh file batati hai ke sir ko **kya**, **kahan se** aur **kaise** submit karna h
 
 ## 2. Submit karne se pehle (checklist)
 
-- [ ] `tasks.md` aur `docs/decision-log.md` (D-013) mein M1–M4 ki jagah team members ke **asli naam**
+- [x] `tasks.md` aur `docs/decision-log.md` (D-013) mein team members ke naam
 - [ ] Har member apna hissa check karke `tasks.md` mein **Reviewed ☑** kare
 - [ ] `npm test` chala kar **56/56 pass** confirm karein
 - [ ] README ka demo script ek dafa browser mein chala kar dekhein

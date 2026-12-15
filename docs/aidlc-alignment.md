@@ -56,12 +56,12 @@ The course defines six accountable roles; AI assists each one but is never accou
 
 | Member | Roles | Primary responsibility | AI assistance |
 |---|---|---|---|
-| Member 1 | **Product Owner / Client** + **Business Analyst** | Value, priorities, acceptance; business rules, exceptions, traceability | Organise alternatives, draft questions and requirements |
-| Member 2 | **Architect / Developer** (backend, database, security) | Design, API, data model, scoring engine, integrations | Propose designs and code changes |
-| Member 3 | **Developer** (frontend, integration) + **Operations / Coordinator** | UI pages and flows; release, dependencies, risks, deployment | Propose UI code; draft configuration |
-| Member 4 | **QA / Evaluation lead** + **Domain assessor / Source owner** | Independent tests and release evidence; checks researched rules and sources, acts as test Reviewer | Suggest tests, analyse failures, summarise evidence |
+| Member 1 – Muhammad Hasan Najeeb | **Product Owner / Client** + **Business Analyst** | Value, priorities, acceptance; business rules, exceptions, traceability | Organise alternatives, draft questions and requirements |
+| Member 2 – Muhammad Umer | **Architect / Developer** (backend, database, security) | Design, API, data model, scoring engine, integrations | Propose designs and code changes |
+| Member 3 – Rehan Ahmed | **Developer** (frontend, integration) + **Operations / Coordinator** | UI pages and flows; release, dependencies, risks, deployment | Propose UI code; draft configuration |
+| Member 4 – Muneeb Jilani | **QA / Evaluation lead** + **Domain assessor / Source owner** | Independent tests and release evidence; checks researched rules and sources, acts as test Reviewer | Suggest tests, analyse failures, summarise evidence |
 
-Separation rules: QA (Member 4) writes no production code, so testing stays independent; every important change is reviewed by someone other than its author. Names are filled in later.
+Separation rules: QA (Member 4) writes no production code, so testing stays independent; every important change is reviewed by someone other than its author.
 
 ## References
 
